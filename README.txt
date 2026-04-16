@@ -12,6 +12,9 @@ Funkcjonalności:
 - Wyświetlenie danych dla danej stacji i czujnika
 - Analiza danych: ostatnia wartość, wartość minimalna, maksymalna i średnia
 - Wyświetlenie danych w formie wykresu
+- Możliwość zapisu danych w pliku JSON
+- Odczyt historycznych danych z pliku JSON
+- Możliwość filtrowania historycznych danych po zakresie dat
 
 ######################################################################################################
 
@@ -25,11 +28,16 @@ src/
         SensorsApi.cpp
         DataApi.h
         DataApi.cpp
+    database/
+        history.h
+        history.cpp
+        
 qml/
     Main.qml
     StationsPage.qml
     SensorsPage.qml
     DataPage.qml
+    HistoryPage.qml
 
 ######################################################################################################
 
@@ -42,6 +50,9 @@ API GIOŚ : https://powietrze.gios.gov.pl/pjp/content/api
 Historia wersji:
 
 v1: Pobieranie danych z API oraz wyświetlanie danych w formie statystyk i wykresu
+
+v2: Dodano możliwość zapisu danych w pliku JSON oraz zakładkę "historia" umożliwiającą odczyt 
+archiwalnych danych i możliwość ich filtrowania po zakresie dat
 
 ######################################################################################################
 

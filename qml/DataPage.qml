@@ -4,7 +4,11 @@ import QtQuick.Layouts
 import QtCharts
 
 Item {
+    property var currentMeasurements: []
     property var allPoints: []
+    property string currentStation: ""
+    property string currentSensor: ""
+    property bool isHistory: false
 
     function drawChart(measurements) {
         lineSeries.clear()
@@ -19,6 +23,8 @@ Item {
         })
 
         var tempPoints = []
+        var dates = []
+        var dateSet = {}
         var minVal = 1e9, maxVal = -1e9
         var minTime = null, maxTime = null
 
@@ -33,6 +39,12 @@ Item {
             if (minTime === null || dt < minTime) minTime = dt
             if (maxTime === null || dt > maxTime) maxTime = dt
 
+            var day = measurements[i].date.substring(0, 10)
+            if (!dateSet[day]) {
+                dateSet[day] = true
+                dates.push(day)
+            }
+
             tempPoints.push({
                 date: measurements[i].date,
                 value: val
@@ -40,13 +52,51 @@ Item {
         }
 
         allPoints = tempPoints
+
+        dates.sort()
+        fromDate.model = dates
+        toDate.model = dates
+        fromDate.currentIndex = 0
+        toDate.currentIndex = dates.length - 1
+
         axisX.min = minTime
         axisX.max = maxTime
-
         var range = maxVal - minVal
         if (range === 0) range = 1
         axisY.min = minVal - range * 0.05
         axisY.max = maxVal + range * 0.05
+    }
+
+    function filterChart() {
+        lineSeries.clear()
+        var from = fromDate.currentText
+        var to = toDate.currentText
+
+        var minVal = 1e9, maxVal = -1e9
+        var minTime = null, maxTime = null
+
+        for (var i = 0; i < allPoints.length; i++) {
+            var day = allPoints[i].date.substring(0, 10)
+            if (day >= from && day <= to) {
+                var dt = new Date(allPoints[i].date.replace(" ", "T"))
+                var val = allPoints[i].value
+                lineSeries.append(dt.getTime(), val)
+
+                if (val < minVal) minVal = val
+                if (val > maxVal) maxVal = val
+                if (minTime === null || dt < minTime) minTime = dt
+                if (maxTime === null || dt > maxTime) maxTime = dt
+            }
+        }
+
+        if (minTime !== null) {
+            axisX.min = minTime
+            axisX.max = maxTime
+            var range = maxVal - minVal
+            if (range === 0) range = 1
+            axisY.min = minVal - range * 0.05
+            axisY.max = maxVal + range * 0.05
+        }
     }
 
     ColumnLayout {
@@ -89,6 +139,43 @@ Item {
             Layout.fillWidth: true
         }
 
+        RowLayout {
+            Layout.fillWidth: true
+            visible: isHistory
+
+            Label { text: "Od:"; font.pixelSize: 14 }
+            ComboBox {
+                id: fromDate
+                Layout.preferredWidth: 160
+                model: []
+            }
+
+            Label { text: "Do:"; font.pixelSize: 14 }
+            ComboBox {
+                id: toDate
+                Layout.preferredWidth: 160
+                model: []
+            }
+
+            Button {
+                text: "Filtruj"
+                onClicked: {
+                    filterChart()
+                    valueLabel.text = lineSeries.count + " pomiarów"
+                }
+            }
+
+            Button {
+                text: "Resetuj"
+                onClicked: {
+                    fromDate.currentIndex = 0
+                    toDate.currentIndex = toDate.count - 1
+                    filterChart()
+                    valueLabel.text = allPoints.length + " pomiarów"
+                }
+            }
+        }
+
         ChartView {
             id: chartView
             Layout.fillWidth: true
@@ -127,17 +214,81 @@ Item {
                 width: 2
             }
         }
+
+        RowLayout {
+            Layout.fillWidth: true
+
+            Button {
+                text: "Zapisz do historii"
+                visible: currentMeasurements.length > 0
+                onClicked: {
+                    history.saveData(currentStation, currentSensor, currentMeasurements)
+                }
+            }
+
+            Label {
+                id: saveStatus
+                text: ""
+                font.pixelSize: 14
+                color: "#4CAF50"
+            }
+        }
     }
 
     Connections {
         target: dataApi
 
         function onDataLoaded(sensorName, stationName, lastValue, lastDate, stats, measurements) {
+            isHistory = false
             headerLabel.text = sensorName + " — " + stationName
             valueLabel.text = lastValue
             dateLabel.text = lastDate ? "Ostatni pomiar: " + lastDate : ""
             statsLabel.text = stats
+            currentMeasurements = measurements
+            currentStation = stationName
+            currentSensor = sensorName
+            saveStatus.text = ""
             drawChart(measurements)
+        }
+    }
+
+    Connections {
+        target: history
+
+        function onHistoryLoaded(sensorName, stationName, measurements) {
+            isHistory = true
+            headerLabel.text = sensorName + " — " + stationName + " (historia)"
+            valueLabel.text = measurements.length + " pomiarów"
+            dateLabel.text = "Dane z lokalnej bazy"
+            currentMeasurements = []
+            saveStatus.text = ""
+
+            if (measurements.length === 0) {
+                statsLabel.text = "Brak danych"
+                lineSeries.clear()
+                return
+            }
+
+            var minVal = 1e9, maxVal = -1e9, sum = 0
+            var minDate = "", maxDate = ""
+
+            for (var i = 0; i < measurements.length; i++) {
+                var val = measurements[i].value
+                if (val < minVal) { minVal = val; minDate = measurements[i].date }
+                if (val > maxVal) { maxVal = val; maxDate = measurements[i].date }
+                sum += val
+            }
+
+            var n = measurements.length
+            statsLabel.text = "Min: " + minVal.toFixed(1) + " (" + minDate + ")" +
+                "\nMax: " + maxVal.toFixed(1) + " (" + maxDate + ")" +
+                "\nŚrednia: " + (sum / n).toFixed(2) + " µg/m³"
+
+            drawChart(measurements)
+        }
+
+        function onDataSaved(message) {
+            saveStatus.text = message
         }
     }
 }

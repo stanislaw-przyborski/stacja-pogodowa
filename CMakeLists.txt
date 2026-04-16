@@ -16,6 +16,8 @@ qt_add_executable(appStacja_pogodowa
     src/api/SensorsApi.cpp
     src/api/DataApi.h
     src/api/DataApi.cpp
+    src/database/history.h
+    src/database/history.cpp
 )
 
 qt_add_qml_module(appStacja_pogodowa
@@ -25,13 +27,10 @@ qt_add_qml_module(appStacja_pogodowa
         qml/StationsPage.qml
         qml/SensorsPage.qml
         qml/DataPage.qml
+        qml/HistoryPage.qml
 )
 
-# Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
-# If you are developing for iOS or macOS you should consider setting an
-# explicit, fixed bundle identifier manually though.
 set_target_properties(appStacja_pogodowa PROPERTIES
-#    MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appStacja_pogodowa
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
     MACOSX_BUNDLE TRUE

@@ -4,6 +4,7 @@
 #include "api/StationsApi.h"
 #include "api/SensorsApi.h"
 #include "api/DataApi.h"
+#include "database/history.h"
 
 int main(int argc, char *argv[])
 {
@@ -14,10 +15,12 @@ int main(int argc, char *argv[])
     StationsApi stationsApi;
     SensorsApi sensorsApi;
     DataApi dataApi;
+    History historyManager;
 
     engine.rootContext()->setContextProperty("stationsApi", &stationsApi);
     engine.rootContext()->setContextProperty("sensorsApi", &sensorsApi);
     engine.rootContext()->setContextProperty("dataApi", &dataApi);
+    engine.rootContext()->setContextProperty("history", &historyManager);
 
     QObject::connect(
         &engine,

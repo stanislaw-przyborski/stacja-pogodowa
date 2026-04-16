@@ -13,6 +13,7 @@ ApplicationWindow {
         TabButton { text: "Stacje" }
         TabButton { text: "Czujniki" }
         TabButton { text: "Dane" }
+        TabButton { text: "Historia" }
     }
 
     StackLayout {
@@ -22,5 +23,6 @@ ApplicationWindow {
         StationsPage {}
         SensorsPage {}
         DataPage {}
+        HistoryPage {}
     }
 }
