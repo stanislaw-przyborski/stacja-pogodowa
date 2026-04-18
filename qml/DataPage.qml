@@ -5,6 +5,7 @@ import QtCharts
 
 Item {
     property var currentMeasurements: []
+    property var chartPoints: []
     property var allPoints: []
     property string currentStation: ""
     property string currentSensor: ""
@@ -13,16 +14,12 @@ Item {
     function drawChart(measurements) {
         lineSeries.clear()
 
-        if (measurements.length === 0) {
-            allPoints = []
-            return
-        }
+        if (measurements.length === 0) return
 
         measurements.sort(function(a, b) {
             return a.date < b.date ? -1 : a.date > b.date ? 1 : 0
         })
 
-        var tempPoints = []
         var dates = []
         var dateSet = {}
         var minVal = 1e9, maxVal = -1e9
@@ -45,13 +42,11 @@ Item {
                 dates.push(day)
             }
 
-            tempPoints.push({
+            allPoints.push({
                 date: measurements[i].date,
                 value: val
             })
         }
-
-        allPoints = tempPoints
 
         dates.sort()
         fromDate.model = dates
@@ -141,6 +136,58 @@ Item {
 
         RowLayout {
             Layout.fillWidth: true
+            visible: !isHistory && lineSeries.count > 0
+
+            Label { text: "Pokaż:"; font.pixelSize: 14 }
+            ComboBox {
+                id: timeRange
+                model: ["Wszystko", "Ostatnie 6h", "Ostatnie 12h"]
+                onCurrentTextChanged: {
+                    lineSeries.clear()
+                    var pts = []
+                    var minVal = 1e9, maxVal = -1e9
+                    var minTime = null, maxTime = null
+
+                    if (currentText === "Wszystko") {
+                        pts = allPoints
+                    } else {
+                        var hours = 6
+                        if (currentText === "Ostatnie 12h") hours = 12
+                        var now = new Date()
+                        var cutoff = new Date(now.getTime() - hours * 3600000)
+
+                        for (var i = 0; i < allPoints.length; i++) {
+                            var dt = new Date(allPoints[i].date.replace(" ", "T"))
+                            if (dt >= cutoff) {
+                                pts.push(allPoints[i])
+                            }
+                        }
+                    }
+
+                    for (var j = 0; j < pts.length; j++) {
+                        var dt2 = new Date(pts[j].date.replace(" ", "T"))
+                        var val = pts[j].value
+                        lineSeries.append(dt2.getTime(), val)
+                        if (val < minVal) minVal = val
+                        if (val > maxVal) maxVal = val
+                        if (minTime === null || dt2 < minTime) minTime = dt2
+                        if (maxTime === null || dt2 > maxTime) maxTime = dt2
+                    }
+
+                    if (minTime !== null) {
+                        axisX.min = minTime
+                        axisX.max = maxTime
+                        var range = maxVal - minVal
+                        if (range === 0) range = 1
+                        axisY.min = minVal - range * 0.05
+                        axisY.max = maxVal + range * 0.05
+                    }
+                }
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
             visible: isHistory
 
             Label { text: "Od:"; font.pixelSize: 14 }
@@ -160,6 +207,11 @@ Item {
             Button {
                 text: "Filtruj"
                 onClicked: {
+                    filterError.text = ""
+                    if (fromDate.currentText > toDate.currentText) {
+                        filterError.text = "Błąd: data 'Od' jest późniejsza niż 'Do'"
+                        return
+                    }
                     filterChart()
                     valueLabel.text = lineSeries.count + " pomiarów"
                 }
@@ -168,11 +220,20 @@ Item {
             Button {
                 text: "Resetuj"
                 onClicked: {
+                    filterError.text = ""
                     fromDate.currentIndex = 0
                     toDate.currentIndex = toDate.count - 1
                     filterChart()
                     valueLabel.text = allPoints.length + " pomiarów"
                 }
+            }
+
+            Label {
+                id: filterError
+                text: ""
+                color: "red"
+                font.pixelSize: 14
+                visible: isHistory
             }
         }
 
@@ -248,6 +309,8 @@ Item {
             currentStation = stationName
             currentSensor = sensorName
             saveStatus.text = ""
+            allPoints = []
+            timeRange.currentIndex = 0
             drawChart(measurements)
         }
     }
@@ -284,6 +347,7 @@ Item {
                 "\nMax: " + maxVal.toFixed(1) + " (" + maxDate + ")" +
                 "\nŚrednia: " + (sum / n).toFixed(2) + " µg/m³"
 
+            allPoints = []
             drawChart(measurements)
         }
 

@@ -16,6 +16,7 @@ signals:
     void stationAdded(int id, const QString &name);
     void stationsLoaded();
     void loadingChanged(bool loading);
+    void errorOccurred(const QString &message);
 
 private:
     QNetworkAccessManager m_manager;

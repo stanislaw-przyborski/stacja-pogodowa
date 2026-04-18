@@ -3,7 +3,6 @@
 
 #include <QObject>
 #include <QVariantList>
-#include <QJsonObject>
 
 class History : public QObject
 {

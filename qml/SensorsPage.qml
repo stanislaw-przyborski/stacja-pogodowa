@@ -16,6 +16,15 @@ Item {
             font.bold: true
         }
 
+        Label {
+            id: errorLabel
+            text: ""
+            color: "red"
+            font.pixelSize: 18
+            wrapMode: Text.Wrap
+            Layout.fillWidth: true
+        }
+
         ListView {
             id: sensorsList
             Layout.fillWidth: true
@@ -62,8 +71,13 @@ Item {
         }
 
         function onSensorsLoaded(stationName) {
+            errorLabel.text = ""
             currentStation = stationName
             headerLabel.text = "Czujniki w stacji: " + stationName
+        }
+
+        function onErrorOccurred(message) {
+            errorLabel.text = message
         }
     }
 }

@@ -6,6 +6,8 @@
 #include <QStandardPaths>
 #include <QDir>
 #include <QSet>
+#include <QJsonParseError>
+#include <QtConcurrent>
 
 History::History(QObject *parent) : QObject(parent)
 {
@@ -20,9 +22,15 @@ QJsonObject History::readDatabase()
     if (!file.exists()) return {};
     if (!file.open(QIODevice::ReadOnly)) return {};
 
-    QJsonObject obj = QJsonDocument::fromJson(file.readAll()).object();
+    QByteArray data = file.readAll();
     file.close();
-    return obj;
+
+    // Wyjątek - obsługa uszkodzonego pliku JSON
+    QJsonParseError error;
+    QJsonDocument doc = QJsonDocument::fromJson(data, &error);
+    if (error.error != QJsonParseError::NoError) return {};
+
+    return doc.object();
 }
 
 void History::writeDatabase(const QJsonObject &db)
@@ -37,35 +45,41 @@ void History::saveData(const QString &stationName,
                        const QString &sensorName,
                        const QVariantList &measurements)
 {
-    QJsonObject db = readDatabase();
-    QJsonObject station = db[stationName].toObject();
-    QJsonArray existing = station[sensorName].toArray();
+    // Wielowątkowość - zapis danych w osobym wątku
+    auto future = QtConcurrent::run([this, stationName, sensorName, measurements]() {
+        QJsonObject db = readDatabase();
+        QJsonObject station = db[stationName].toObject();
+        QJsonArray existing = station[sensorName].toArray();
 
-    QSet<QString> existingDates;
-    for (const QJsonValue &v : std::as_const(existing)) {
-        QJsonObject obj = v.toObject();
-        existingDates.insert(obj.value("date").toString());
-    }
-
-    int added = 0;
-    for (const QVariant &m : measurements) {
-        QVariantMap point = m.toMap();
-        QString date = point["date"].toString();
-        if (!existingDates.contains(date)) {
-            QJsonObject entry;
-            entry["date"] = date;
-            entry["value"] = point["value"].toDouble();
-            existing.append(entry);
-            added++;
+        QSet<QString> existingDates;
+        for (const QJsonValue &v : std::as_const(existing)) {
+            QJsonObject obj = v.toObject();
+            existingDates.insert(obj.value("date").toString());
         }
-    }
 
-    station[sensorName] = existing;
-    db[stationName] = station;
-    writeDatabase(db);
+        int added = 0;
+        for (const QVariant &m : measurements) {
+            QVariantMap point = m.toMap();
+            QString date = point["date"].toString();
+            if (!existingDates.contains(date)) {
+                QJsonObject entry;
+                entry["date"] = date;
+                entry["value"] = point["value"].toDouble();
+                existing.append(entry);
+                added++;
+            }
+        }
 
-    emit dataSaved(QString("Zapisano %1 nowych pomiarów (%2 łącznie)")
-                       .arg(added).arg(existing.size()));
+        station[sensorName] = existing;
+        db[stationName] = station;
+        writeDatabase(db);
+
+        int total = existing.size();
+        QMetaObject::invokeMethod(this, [this, added, total]() {
+            emit dataSaved(QString("Zapisano %1 nowych pomiarów (%2 łącznie)")
+                               .arg(added).arg(total));
+        }, Qt::QueuedConnection);
+    });
 }
 
 void History::loadData(const QString &stationName,

@@ -4,7 +4,7 @@ project(Stacja_pogodowa VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick Network Charts Widgets)
+find_package(Qt6 REQUIRED COMPONENTS Quick Network Charts Widgets Concurrent)
 
 qt_standard_project_setup(REQUIRES 6.10)
 
@@ -30,7 +30,11 @@ qt_add_qml_module(appStacja_pogodowa
         qml/HistoryPage.qml
 )
 
+# Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
+# If you are developing for iOS or macOS you should consider setting an
+# explicit, fixed bundle identifier manually though.
 set_target_properties(appStacja_pogodowa PROPERTIES
+#    MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appStacja_pogodowa
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
     MACOSX_BUNDLE TRUE
@@ -38,7 +42,7 @@ set_target_properties(appStacja_pogodowa PROPERTIES
 )
 
 target_link_libraries(appStacja_pogodowa
-    PRIVATE Qt6::Quick Qt6::Network Qt6::Charts Qt6::Widgets
+    PRIVATE Qt6::Quick Qt6::Network Qt6::Charts Qt6::Widgets Qt6::Concurrent
 )
 
 install(TARGETS appStacja_pogodowa

@@ -15,6 +15,7 @@ Funkcjonalności:
 - Możliwość zapisu danych w pliku JSON
 - Odczyt historycznych danych z pliku JSON
 - Możliwość filtrowania historycznych danych po zakresie dat
+- Filtrowanie aktualnych danych (wszystkie pomiary, ostatnie 6h i ostatnie 12h)
 
 ######################################################################################################
 
@@ -53,6 +54,9 @@ v1: Pobieranie danych z API oraz wyświetlanie danych w formie statystyk i wykre
 
 v2: Dodano możliwość zapisu danych w pliku JSON oraz zakładkę "historia" umożliwiającą odczyt 
 archiwalnych danych i możliwość ich filtrowania po zakresie dat
+
+v3: Dodano obsługę wyjątków (błędy połączenia, uszkodzony plik JSON, pomiary NULL) i wielowątkowość (parsowanie danych za pomocą biblioteki QtConcurrent)
+
 
 ######################################################################################################
 

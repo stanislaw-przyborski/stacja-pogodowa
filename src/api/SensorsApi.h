@@ -16,6 +16,7 @@ signals:
     void sensorsCleared();
     void sensorAdded(int id, const QString &name);
     void sensorsLoaded(const QString &stationName);
+    void errorOccurred(const QString &message);
 
 private:
     QNetworkAccessManager m_manager;

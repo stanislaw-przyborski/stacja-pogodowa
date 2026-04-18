@@ -32,6 +32,15 @@ Item {
             }
         }
 
+        Label {
+            id: errorLabel
+            text: ""
+            color: "red"
+            font.pixelSize: 18
+            wrapMode: Text.Wrap
+            Layout.fillWidth: true
+        }
+
         ListView {
             id: stationsList
             Layout.fillWidth: true
@@ -77,7 +86,12 @@ Item {
         }
 
         function onStationsLoaded() {
-           filterStations()
+            errorLabel.text = ""
+            filterStations()
+        }
+
+        function onErrorOccurred(message) {
+            errorLabel.text = message
         }
     }
 

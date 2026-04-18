@@ -23,6 +23,17 @@ void DataApi::onDataLoaded(QNetworkReply *reply, const QString &sensorName, cons
 {
     reply->deleteLater();
 
+    // Wyjątek - brak danych dla czujnika
+    if (reply->error() != QNetworkReply::NoError) {
+        int code = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        if (code == 400) {
+            emit dataLoaded(sensorName, stationName, "Brak danych dla tego czujnika", "", "", {});
+        } else {
+            emit dataLoaded(sensorName, stationName, "Błąd połączenia: " + reply->errorString(), "", "", {});
+        }
+        return;
+    }
+
     QJsonObject root = QJsonDocument::fromJson(reply->readAll()).object();
     QJsonArray arr = root["Lista danych pomiarowych"].toArray();
 
@@ -36,11 +47,11 @@ void DataApi::onDataLoaded(QNetworkReply *reply, const QString &sensorName, cons
     int count = 0;
     QString lastVal, lastDate;
     QString minDate, maxDate;
-    QString maxDateFound = "";
 
     for (const QJsonValue &v : std::as_const(arr)) {
         QJsonObject obj = v.toObject();
         QString date = obj["Data"].toString();
+        // Wyjątek - pomija pomiary bez wartości
         if (obj["Wartość"].isNull()) continue;
 
         double val = obj["Wartość"].toDouble();
@@ -54,8 +65,7 @@ void DataApi::onDataLoaded(QNetworkReply *reply, const QString &sensorName, cons
         if (val > maxVal) { maxVal = val; maxDate = date; }
         sum += val;
         count++;
-        if (maxDateFound == "" || date > maxDateFound) {
-            maxDateFound = date;
+        if (count == 1) {
             lastVal = QString::number(val);
             lastDate = date;
         }
