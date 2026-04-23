@@ -1,6 +1,14 @@
+/**
+ * @file Main.qml
+ */
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+
+/**
+ * @brief Główne okno aplikacji z zakładkami nawigacji.
+ */
 
 ApplicationWindow {
     visible: true

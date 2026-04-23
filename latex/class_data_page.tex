@@ -1,0 +1,128 @@
+\doxysection{Dokumentacja klasy Data\+Page}
+\hypertarget{class_data_page}{}\label{class_data_page}\index{DataPage@{DataPage}}
+
+
+Strona wyświetlania danych pomiarowych z wykresem Qt\+Charts.  
+
+
+Diagram dziedziczenia dla Data\+Page\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_data_page}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_data_page_a68e9ead130ce972b172ffb41116f313e}{draw\+Chart}} (measurements)
+\begin{DoxyCompactList}\small\item\em Rysuje wykres z podanych pomiarów. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_data_page_aeff2c97599e78b52e7c8af2adf6b1481}{filter\+Chart}} ()
+\begin{DoxyCompactList}\small\item\em Filtruje wykres po wybranym zakresie dat z Combo\+Boxów. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Właściwości}
+\begin{DoxyCompactItemize}
+\item 
+var \doxymbox{\hyperlink{class_data_page_a6b19e76d2118fc074fe5fb8ab90b4f96}{current\+Measurements}}
+\begin{DoxyCompactList}\small\item\em Pomiary do zapisu w historii (z API). \end{DoxyCompactList}\item 
+var \doxymbox{\hyperlink{class_data_page_aa3fbbb0786c2ce1750a13052eca5e308}{all\+Points}}
+\begin{DoxyCompactList}\small\item\em Wszystkie punkty (pełna lista do filtrowania). \end{DoxyCompactList}\item 
+string \doxymbox{\hyperlink{class_data_page_a9831fb601f69eae69c5041ba6f866f2d}{current\+Station}}
+\begin{DoxyCompactList}\small\item\em Nazwa aktualnej stacji. \end{DoxyCompactList}\item 
+string \doxymbox{\hyperlink{class_data_page_af05576d45ca1975548bebbcb90ab3af9}{current\+Sensor}}
+\begin{DoxyCompactList}\small\item\em Nazwa aktualnego czujnika. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_data_page_a35ab6315ea631c76879ab69afe4a61f4}{is\+History}}
+\begin{DoxyCompactList}\small\item\em Czy wyświetlamy dane z historii (true) czy z API (false). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Strona wyświetlania danych pomiarowych z wykresem Qt\+Charts. 
+
+\label{doc-func-members}
+\Hypertarget{class_data_page_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_data_page_a68e9ead130ce972b172ffb41116f313e}\index{DataPage@{DataPage}!drawChart@{drawChart}}
+\index{drawChart@{drawChart}!DataPage@{DataPage}}
+\doxysubsubsection{\texorpdfstring{drawChart()}{drawChart()}}
+{\footnotesize\ttfamily \label{class_data_page_a68e9ead130ce972b172ffb41116f313e} 
+void Data\+Page::\+draw\+Chart (\begin{DoxyParamCaption}\item[{measurements}]{}{}\end{DoxyParamCaption})}
+
+
+
+Rysuje wykres z podanych pomiarów. 
+
+Sortuje dane chronologicznie, dodaje punkty na wykres, wypełnia Combo\+Booxy filtra dat i ustawia zakresy osi.
+
+
+\begin{DoxyParams}{Parametry}
+{\em measurements} & Tablica pomiarów. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_data_page_aeff2c97599e78b52e7c8af2adf6b1481}\index{DataPage@{DataPage}!filterChart@{filterChart}}
+\index{filterChart@{filterChart}!DataPage@{DataPage}}
+\doxysubsubsection{\texorpdfstring{filterChart()}{filterChart()}}
+{\footnotesize\ttfamily \label{class_data_page_aeff2c97599e78b52e7c8af2adf6b1481} 
+void Data\+Page::\+filter\+Chart (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Filtruje wykres po wybranym zakresie dat z Combo\+Boxów. 
+
+Przerysowuje wykres tylko z pomiarami mieszczącymi się w zakresie dat wybranym przez użytkownika. 
+
+\label{doc-property-members}
+\Hypertarget{class_data_page_doc-property-members}
+\doxysubsection{Dokumentacja właściwości}
+\Hypertarget{class_data_page_aa3fbbb0786c2ce1750a13052eca5e308}\index{DataPage@{DataPage}!allPoints@{allPoints}}
+\index{allPoints@{allPoints}!DataPage@{DataPage}}
+\doxysubsubsection{\texorpdfstring{allPoints}{allPoints}}
+{\footnotesize\ttfamily \label{class_data_page_aa3fbbb0786c2ce1750a13052eca5e308} 
+var Data\+Page::\+all\+Points\hspace{0.3cm}{\ttfamily [read]}}
+
+
+
+Wszystkie punkty (pełna lista do filtrowania). 
+
+\Hypertarget{class_data_page_a6b19e76d2118fc074fe5fb8ab90b4f96}\index{DataPage@{DataPage}!currentMeasurements@{currentMeasurements}}
+\index{currentMeasurements@{currentMeasurements}!DataPage@{DataPage}}
+\doxysubsubsection{\texorpdfstring{currentMeasurements}{currentMeasurements}}
+{\footnotesize\ttfamily \label{class_data_page_a6b19e76d2118fc074fe5fb8ab90b4f96} 
+var Data\+Page::\+current\+Measurements\hspace{0.3cm}{\ttfamily [read]}}
+
+
+
+Pomiary do zapisu w historii (z API). 
+
+\Hypertarget{class_data_page_af05576d45ca1975548bebbcb90ab3af9}\index{DataPage@{DataPage}!currentSensor@{currentSensor}}
+\index{currentSensor@{currentSensor}!DataPage@{DataPage}}
+\doxysubsubsection{\texorpdfstring{currentSensor}{currentSensor}}
+{\footnotesize\ttfamily \label{class_data_page_af05576d45ca1975548bebbcb90ab3af9} 
+string Data\+Page::\+current\+Sensor\hspace{0.3cm}{\ttfamily [read]}}
+
+
+
+Nazwa aktualnego czujnika. 
+
+\Hypertarget{class_data_page_a9831fb601f69eae69c5041ba6f866f2d}\index{DataPage@{DataPage}!currentStation@{currentStation}}
+\index{currentStation@{currentStation}!DataPage@{DataPage}}
+\doxysubsubsection{\texorpdfstring{currentStation}{currentStation}}
+{\footnotesize\ttfamily \label{class_data_page_a9831fb601f69eae69c5041ba6f866f2d} 
+string Data\+Page::\+current\+Station\hspace{0.3cm}{\ttfamily [read]}}
+
+
+
+Nazwa aktualnej stacji. 
+
+\Hypertarget{class_data_page_a35ab6315ea631c76879ab69afe4a61f4}\index{DataPage@{DataPage}!isHistory@{isHistory}}
+\index{isHistory@{isHistory}!DataPage@{DataPage}}
+\doxysubsubsection{\texorpdfstring{isHistory}{isHistory}}
+{\footnotesize\ttfamily \label{class_data_page_a35ab6315ea631c76879ab69afe4a61f4} 
+bool Data\+Page::\+is\+History\hspace{0.3cm}{\ttfamily [read]}}
+
+
+
+Czy wyświetlamy dane z historii (true) czy z API (false). 
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\+\begin{DoxyCompactItemize}
+\item 
+qml/\+\doxymbox{\hyperlink{_data_page_8qml}{Data\+Page.\+qml}}\end{DoxyCompactItemize}

@@ -1,0 +1,174 @@
+\doxysection{Dokumentacja klasy History}
+\hypertarget{class_history}{}\label{class_history}\index{History@{History}}
+
+
+Klasa odpowiedzialna za zapis i odczyt danych pomiarowych z lokalnej bazy JSON.  
+
+
+
+
+{\ttfamily \+\#include $<$history.\+h$>$}
+
+Diagram dziedziczenia dla History\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_history}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Sygnały}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_history_a305ae22431845f75919df7110edc24f0}{history\+Loaded}} (const QString \&sensor\+Name, const QString \&station\+Name, const QVariant\+List \&measurements)
+\begin{DoxyCompactList}\small\item\em Emitowany po wczytaniu danych historycznych z bazy. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_history_a593a03277e4a1ca3cf3159629b6eb54d}{data\+Saved}} (const QString \&message)
+\begin{DoxyCompactList}\small\item\em Emitowany po zapisaniu danych do bazy. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_history_a2e239f2a5d762969332193c84f97fa3c}{History}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Konstruktor — inicjalizuje obiekt i ustala lokalizację zapisu dla pliku measurements.\+json. \end{DoxyCompactList}\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_history_a61fbfc6d1d8ffb016e4b0543a437831e}{save\+Data}} (const QString \&station\+Name, const QString \&sensor\+Name, const QVariant\+List \&measurements)
+\begin{DoxyCompactList}\small\item\em Zapisuje dane pomiarowe do lokalnej bazy JSON. \end{DoxyCompactList}\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_history_a3528b79f988219673f4326ae77069725}{load\+Data}} (const QString \&station\+Name, const QString \&sensor\+Name)
+\begin{DoxyCompactList}\small\item\em Wczytuje dane pomiarowe z lokalnej bazy JSON. \end{DoxyCompactList}\item 
+Q\+\_\+\+INVOKABLE QString\+List \doxymbox{\hyperlink{class_history_aa4315ba83fd8a3240103936e09f0f962}{get\+Saved\+Stations}} ()
+\begin{DoxyCompactList}\small\item\em Zwraca listę nazw stacji zapisanych w bazie. \end{DoxyCompactList}\item 
+Q\+\_\+\+INVOKABLE QString\+List \doxymbox{\hyperlink{class_history_ad2cde4d6919aa7db79085c36d96a8ae0}{get\+Saved\+Sensors}} (const QString \&station\+Name)
+\begin{DoxyCompactList}\small\item\em Zwraca listę nazw czujników zapisanych dla danej stacji. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Klasa odpowiedzialna za zapis i odczyt danych pomiarowych z lokalnej bazy JSON. 
+
+Dane przechowywane są w pliku measurements.\+json. Zapis danych wykonywany jest w osobnym wątku (Qt\+Concurrent). 
+
+\label{doc-constructors}
+\Hypertarget{class_history_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{class_history_a2e239f2a5d762969332193c84f97fa3c}\index{History@{History}!History@{History}}
+\index{History@{History}!History@{History}}
+\doxysubsubsection{\texorpdfstring{History()}{History()}}
+{\footnotesize\ttfamily \label{class_history_a2e239f2a5d762969332193c84f97fa3c} 
+History::\+\+History (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Konstruktor — inicjalizuje obiekt i ustala lokalizację zapisu dla pliku measurements.\+json. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em parent} & Wskaźnik na obiekt rodzica. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{class_history_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_history_a593a03277e4a1ca3cf3159629b6eb54d}\index{History@{History}!dataSaved@{dataSaved}}
+\index{dataSaved@{dataSaved}!History@{History}}
+\doxysubsubsection{\texorpdfstring{dataSaved}{dataSaved}}
+{\footnotesize\ttfamily \label{class_history_a593a03277e4a1ca3cf3159629b6eb54d} 
+void History::\+data\+Saved (\begin{DoxyParamCaption}\item[{const QString \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Emitowany po zapisaniu danych do bazy. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em message} & Komunikat o wyniku zapisu. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_history_ad2cde4d6919aa7db79085c36d96a8ae0}\index{History@{History}!getSavedSensors@{getSavedSensors}}
+\index{getSavedSensors@{getSavedSensors}!History@{History}}
+\doxysubsubsection{\texorpdfstring{getSavedSensors()}{getSavedSensors()}}
+{\footnotesize\ttfamily \label{class_history_ad2cde4d6919aa7db79085c36d96a8ae0} 
+QString\+List History::\+get\+Saved\+Sensors (\begin{DoxyParamCaption}\item[{const QString \&}]{station\+Name}{}\end{DoxyParamCaption})}
+
+
+
+Zwraca listę nazw czujników zapisanych dla danej stacji. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em station\+Name} & Nazwa stacji. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+Lista nazw czujników. 
+\end{DoxyReturn}
+\Hypertarget{class_history_aa4315ba83fd8a3240103936e09f0f962}\index{History@{History}!getSavedStations@{getSavedStations}}
+\index{getSavedStations@{getSavedStations}!History@{History}}
+\doxysubsubsection{\texorpdfstring{getSavedStations()}{getSavedStations()}}
+{\footnotesize\ttfamily \label{class_history_aa4315ba83fd8a3240103936e09f0f962} 
+QString\+List History::\+get\+Saved\+Stations (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Zwraca listę nazw stacji zapisanych w bazie. 
+
+\begin{DoxyReturn}{Zwraca}
+Lista nazw stacji. 
+\end{DoxyReturn}
+\Hypertarget{class_history_a305ae22431845f75919df7110edc24f0}\index{History@{History}!historyLoaded@{historyLoaded}}
+\index{historyLoaded@{historyLoaded}!History@{History}}
+\doxysubsubsection{\texorpdfstring{historyLoaded}{historyLoaded}}
+{\footnotesize\ttfamily \label{class_history_a305ae22431845f75919df7110edc24f0} 
+void History::\+history\+Loaded (\begin{DoxyParamCaption}\item[{const QString \&}]{sensor\+Name}{, }\item[{const QString \&}]{station\+Name}{, }\item[{const QVariant\+List \&}]{measurements}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Emitowany po wczytaniu danych historycznych z bazy. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em sensor\+Name} & Nazwa czujnika. \\
+\hline
+{\em station\+Name} & Nazwa stacji. \\
+\hline
+{\em measurements} & Lista pomiarów. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_history_a3528b79f988219673f4326ae77069725}\index{History@{History}!loadData@{loadData}}
+\index{loadData@{loadData}!History@{History}}
+\doxysubsubsection{\texorpdfstring{loadData()}{loadData()}}
+{\footnotesize\ttfamily \label{class_history_a3528b79f988219673f4326ae77069725} 
+void History::\+load\+Data (\begin{DoxyParamCaption}\item[{const QString \&}]{station\+Name}{, }\item[{const QString \&}]{sensor\+Name}{}\end{DoxyParamCaption})}
+
+
+
+Wczytuje dane pomiarowe z lokalnej bazy JSON. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em station\+Name} & Nazwa stacji pomiarowej. \\
+\hline
+{\em sensor\+Name} & Nazwa czujnika. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_history_a61fbfc6d1d8ffb016e4b0543a437831e}\index{History@{History}!saveData@{saveData}}
+\index{saveData@{saveData}!History@{History}}
+\doxysubsubsection{\texorpdfstring{saveData()}{saveData()}}
+{\footnotesize\ttfamily \label{class_history_a61fbfc6d1d8ffb016e4b0543a437831e} 
+void History::\+save\+Data (\begin{DoxyParamCaption}\item[{const QString \&}]{station\+Name}{, }\item[{const QString \&}]{sensor\+Name}{, }\item[{const QVariant\+List \&}]{measurements}{}\end{DoxyParamCaption})}
+
+
+
+Zapisuje dane pomiarowe do lokalnej bazy JSON. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em station\+Name} & Nazwa stacji pomiarowej. \\
+\hline
+{\em sensor\+Name} & Nazwa czujnika. \\
+\hline
+{\em measurements} & Lista pomiarów. \\
+\hline
+\end{DoxyParams}
+
+
+Dokumentacja dla tej klasy została wygenerowana z plików:\+\begin{DoxyCompactItemize}
+\item 
+src/\+database/\+\doxymbox{\hyperlink{history_8h}{history.\+h}}\item 
+src/\+database/\+\doxymbox{\hyperlink{history_8cpp}{history.\+cpp}}\end{DoxyCompactItemize}

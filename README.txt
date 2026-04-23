@@ -40,6 +40,9 @@ qml/
     DataPage.qml
     HistoryPage.qml
 
+tests/
+    DataApi_tests.cpp
+
 ######################################################################################################
 
 Źródło danych: 
@@ -56,6 +59,8 @@ v2: Dodano możliwość zapisu danych w pliku JSON oraz zakładkę "historia" um
 archiwalnych danych i możliwość ich filtrowania po zakresie dat
 
 v3: Dodano obsługę wyjątków (błędy połączenia, uszkodzony plik JSON, pomiary NULL) i wielowątkowość (parsowanie danych za pomocą biblioteki QtConcurrent)
+
+v4: Dodano dokumentację Doxygen oraz testy jednostkowe
 
 
 ######################################################################################################

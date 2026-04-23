@@ -1,0 +1,345 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Stacja pogodowa: Dokumentacja klasy SensorsApi</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Stacja pogodowa
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Szukaj',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('class_sensors_api.html','','class_sensors_api-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja klasy SensorsApi</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Klasa odpowiedzialna za pobieranie listy czujników dla wybranej stacji z API GIOŚ.  
+ <a href="#details">Więcej...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_sensors_api_8h_source.html">SensorsApi.h</a>&gt;</code></p>
+<div class="dynheader">
+Diagram dziedziczenia dla SensorsApi</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="class_sensors_api.png" alt=""/>
+ </div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-signals" class="groupheader"><a id="signals" name="signals"></a>
+Sygnały</h2></td></tr>
+<tr class="memitem:a7cda8f8a3465e39547049b822842aa90" id="r_a7cda8f8a3465e39547049b822842aa90"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7cda8f8a3465e39547049b822842aa90">sensorsCleared</a> ()</td></tr>
+<tr class="memdesc:a7cda8f8a3465e39547049b822842aa90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emitowany przed załadowaniem nowych czujników.  <br /></td></tr>
+<tr class="memitem:abf5744b2630ebb73998d8d0e52eba20f" id="r_abf5744b2630ebb73998d8d0e52eba20f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abf5744b2630ebb73998d8d0e52eba20f">sensorAdded</a> (int id, const QString &amp;name)</td></tr>
+<tr class="memdesc:abf5744b2630ebb73998d8d0e52eba20f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emitowany gdy pobrano dane jednego czujnika.  <br /></td></tr>
+<tr class="memitem:a883e25b28db9343f8b75511ab90b5ec0" id="r_a883e25b28db9343f8b75511ab90b5ec0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a883e25b28db9343f8b75511ab90b5ec0">sensorsLoaded</a> (const QString &amp;stationName)</td></tr>
+<tr class="memdesc:a883e25b28db9343f8b75511ab90b5ec0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emitowany gdy wszystkie czujniki zostały pobrane.  <br /></td></tr>
+<tr class="memitem:a97985cbadbd46291707c73a3af2f6937" id="r_a97985cbadbd46291707c73a3af2f6937"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a97985cbadbd46291707c73a3af2f6937">errorOccurred</a> (const QString &amp;message)</td></tr>
+<tr class="memdesc:a97985cbadbd46291707c73a3af2f6937"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emitowany gdy wystąpi błąd połączenia.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Metody publiczne</h2></td></tr>
+<tr class="memitem:ae45695794e1209a9bd27547f6bc01660" id="r_ae45695794e1209a9bd27547f6bc01660"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae45695794e1209a9bd27547f6bc01660">SensorsApi</a> (QObject *parent=nullptr)</td></tr>
+<tr class="memdesc:ae45695794e1209a9bd27547f6bc01660"><td class="mdescLeft">&#160;</td><td class="mdescRight">Konstruktor klasy <a class="el" href="class_sensors_api.html" title="Klasa odpowiedzialna za pobieranie listy czujników dla wybranej stacji z API GIOŚ.">SensorsApi</a>.  <br /></td></tr>
+<tr class="memitem:ac2163869aa0cbd2f52574ca5032c18a9" id="r_ac2163869aa0cbd2f52574ca5032c18a9"><td class="memItemLeft">Q_INVOKABLE void&#160;</td><td class="memItemRight"><a class="el" href="#ac2163869aa0cbd2f52574ca5032c18a9">loadSensors</a> (int stationId, const QString &amp;stationName)</td></tr>
+<tr class="memdesc:ac2163869aa0cbd2f52574ca5032c18a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pobiera listę czujników dla podanej stacji.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
+<div class="textblock"><p>Klasa odpowiedzialna za pobieranie listy czujników dla wybranej stacji z API GIOŚ. </p>
+<p>Dla wybranej stacji pomiarowej pobiera listę dostępnych czujników i parsuje odpowiedź JSON w osobnym wątku (QtConcurrent). </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Dokumentacja konstruktora i destruktora</h2>
+<a id="ae45695794e1209a9bd27547f6bc01660" name="ae45695794e1209a9bd27547f6bc01660"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae45695794e1209a9bd27547f6bc01660">&#9670;&#160;</a></span>SensorsApi()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">SensorsApi::SensorsApi </td>
+          <td>(</td>
+          <td class="paramtype">QObject *</td>          <td class="paramname"><span class="paramname"><em>parent</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Konstruktor klasy <a class="el" href="class_sensors_api.html" title="Klasa odpowiedzialna za pobieranie listy czujników dla wybranej stacji z API GIOŚ.">SensorsApi</a>. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">parent</td><td>Wskaźnik na obiekt rodzica. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="a97985cbadbd46291707c73a3af2f6937" name="a97985cbadbd46291707c73a3af2f6937"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97985cbadbd46291707c73a3af2f6937">&#9670;&#160;</a></span>errorOccurred</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SensorsApi::errorOccurred </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>message</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Emitowany gdy wystąpi błąd połączenia. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">message</td><td>Treść komunikatu błędu. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac2163869aa0cbd2f52574ca5032c18a9" name="ac2163869aa0cbd2f52574ca5032c18a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2163869aa0cbd2f52574ca5032c18a9">&#9670;&#160;</a></span>loadSensors()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SensorsApi::loadSensors </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>stationId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>stationName</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pobiera listę czujników dla podanej stacji. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stationId</td><td>Identyfikator stacji pomiarowej. </td></tr>
+    <tr><td class="paramname">stationName</td><td>Nazwa stacji. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="abf5744b2630ebb73998d8d0e52eba20f" name="abf5744b2630ebb73998d8d0e52eba20f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf5744b2630ebb73998d8d0e52eba20f">&#9670;&#160;</a></span>sensorAdded</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SensorsApi::sensorAdded </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Emitowany gdy pobrano dane jednego czujnika. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Identyfikator stanowiska pomiarowego. </td></tr>
+    <tr><td class="paramname">name</td><td>Nazwa mierzonego wskaźnika (np. "PM10"). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7cda8f8a3465e39547049b822842aa90" name="a7cda8f8a3465e39547049b822842aa90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cda8f8a3465e39547049b822842aa90">&#9670;&#160;</a></span>sensorsCleared</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SensorsApi::sensorsCleared </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Emitowany przed załadowaniem nowych czujników. </p>
+
+</div>
+</div>
+<a id="a883e25b28db9343f8b75511ab90b5ec0" name="a883e25b28db9343f8b75511ab90b5ec0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a883e25b28db9343f8b75511ab90b5ec0">&#9670;&#160;</a></span>sensorsLoaded</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SensorsApi::sensorsLoaded </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>stationName</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Emitowany gdy wszystkie czujniki zostały pobrane. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stationName</td><td>Nazwa stacji. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<hr/>Dokumentacja dla tej klasy została wygenerowana z plików:<ul>
+<li>src/api/<a class="el" href="_sensors_api_8h_source.html">SensorsApi.h</a></li>
+<li>src/api/<a class="el" href="_sensors_api_8cpp.html">SensorsApi.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_sensors_api.html">SensorsApi</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

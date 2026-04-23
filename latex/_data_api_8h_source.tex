@@ -1,0 +1,48 @@
+\doxysection{Data\+Api.\+h}
+\hypertarget{_data_api_8h_source}{}\label{_data_api_8h_source}\index{src/api/DataApi.h@{src/api/DataApi.h}}
+\doxymbox{\hyperlink{_data_api_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ DATAAPI\_H}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ DATAAPI\_H}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <QNetworkAccessManager>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <QNetworkReply>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <QVariantList>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <QJsonArray>}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_parse_result}{ParseResult}}\ \{}
+\DoxyCodeLine{00019\ \ \ \ \ QString\ \doxymbox{\hyperlink{struct_parse_result_aa7c8b31436938fa96ff472aee6df2edf}{lastValue}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00020\ \ \ \ \ QString\ \doxymbox{\hyperlink{struct_parse_result_a708d5e9ee4c3ea01e09c311ebe8396dc}{lastDate}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00021\ \ \ \ \ QString\ \doxymbox{\hyperlink{struct_parse_result_a89bc20ba5d5bd447b1415eb7ce1a247c}{stats}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00022\ \ \ \ \ QVariantList\ \doxymbox{\hyperlink{struct_parse_result_a65a425ad3ebbebf8c92571fc4170ac3a}{measurements}};\ \ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct_parse_result_aafbd4d463ea1355923f06bac71e3374d}{success}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00024\ \};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_data_api_ab6909eb66225f8d8719b5952215885be}{DataApi}}\ :\ \textcolor{keyword}{public}\ QObject}
+\DoxyCodeLine{00030\ \{}
+\DoxyCodeLine{00031\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{00032\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{class_data_api_ab6909eb66225f8d8719b5952215885be}{DataApi}}(QObject\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00045\ \ \ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_data_api_a348d63a95c303bb2a20af1caba295311}{loadData}}(\textcolor{keywordtype}{int}\ sensorId,\ \textcolor{keyword}{const}\ QString\ \&sensorName,\ \textcolor{keyword}{const}\ QString\ \&stationName);}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00052\ \ \ \ \ \doxymbox{\hyperlink{struct_parse_result}{ParseResult}}\ \doxymbox{\hyperlink{class_data_api_afed37ad9919ec86a0d09c5658b058bb0}{parseData}}(\textcolor{keyword}{const}\ QJsonArray\ \&arr);}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ signals:}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_data_api_af4c315f8aeb3cf7903896ea2a4d9ea43}{dataLoaded}}(\textcolor{keyword}{const}\ QString\ \&sensorName,\ \textcolor{keyword}{const}\ QString\ \&stationName,}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\ \&lastValue,\ \textcolor{keyword}{const}\ QString\ \&lastDate,}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\ \&stats,\ \textcolor{keyword}{const}\ QVariantList\ \&measurements);}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00069\ \ \ \ \ QNetworkAccessManager\ m\_manager;\ }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keyword}{const}\ QString\ BASE\_URL\ =\ \textcolor{stringliteral}{"{}https://api.gios.gov.pl/pjp-\/api/v1/rest"{}};\ }
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordtype}{void}\ onDataLoaded(QNetworkReply\ *reply,\ \textcolor{keyword}{const}\ QString\ \&sensorName,\ \textcolor{keyword}{const}\ QString\ \&stationName);}
+\DoxyCodeLine{00079\ \};}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

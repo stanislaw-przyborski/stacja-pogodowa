@@ -1,8 +1,17 @@
+/**
+ * @file SensorsPage.qml
+ */
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+/**
+ * @brief Strona wyboru czujnika dla wybranej stacji.
+ */
+
 Item {
+    /** @brief Nazwa aktualnie wybranej stacji. */
     property string currentStation: ""
 
     ColumnLayout {
@@ -23,6 +32,7 @@ Item {
             font.pixelSize: 18
             wrapMode: Text.Wrap
             Layout.fillWidth: true
+            visible: text !== ""
         }
 
         ListView {
@@ -64,6 +74,7 @@ Item {
 
         function onSensorsCleared() {
             sensorsModel.clear()
+            errorLabel.text = ""
         }
 
         function onSensorAdded(id, name) {
@@ -71,7 +82,6 @@ Item {
         }
 
         function onSensorsLoaded(stationName) {
-            errorLabel.text = ""
             currentStation = stationName
             headerLabel.text = "Czujniki w stacji: " + stationName
         }

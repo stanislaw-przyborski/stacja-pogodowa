@@ -1,0 +1,149 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Stacja pogodowa: Plik źródłowy src/api/StationsApi.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Stacja pogodowa
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Szukaj',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('_stations_api_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">StationsApi.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_stations_api_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#ifndef STATIONSAPI_H</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#define STATIONSAPI_H</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;QObject&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;QNetworkAccessManager&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;QNetworkReply&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
+<div class="foldopen" id="foldopen00020" data-start="{" data-end="};">
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="class_stations_api.html">   20</a></span><span class="keyword">class </span><a class="code hl_function" href="class_stations_api.html#ac1fe5e9840f5035b9ede72fd07218db4">StationsApi</a> : <span class="keyword">public</span> QObject</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>{</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    Q_OBJECT</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="class_stations_api.html#ac1fe5e9840f5035b9ede72fd07218db4">StationsApi</a>(QObject *parent = <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    Q_INVOKABLE <span class="keywordtype">void</span> <a class="code hl_function" href="class_stations_api.html#a0b4f0196832b680dc4dd6bac9df6f706">loadStations</a>();</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>signals:</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="class_stations_api.html#a40dfa8591e51e56e5e026b918c0043d2">   44</a></span>    <span class="keywordtype">void</span> <a class="code hl_signal" href="class_stations_api.html#a40dfa8591e51e56e5e026b918c0043d2">stationAdded</a>(<span class="keywordtype">int</span> <span class="keywordtype">id</span>, <span class="keyword">const</span> QString &amp;name);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="class_stations_api.html#a2eaa253be597b840d7771544c9dd9d75">   47</a></span>    <span class="keywordtype">void</span> <a class="code hl_signal" href="class_stations_api.html#a2eaa253be597b840d7771544c9dd9d75">stationsLoaded</a>();</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="class_stations_api.html#ade95ff6eaf5023d4136ca30d328470fc">   53</a></span>    <span class="keywordtype">void</span> <a class="code hl_signal" href="class_stations_api.html#ade95ff6eaf5023d4136ca30d328470fc">loadingChanged</a>(<span class="keywordtype">bool</span> loading);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="class_stations_api.html#abaaea7517fb88c210a539059d5441108">   59</a></span>    <span class="keywordtype">void</span> <a class="code hl_signal" href="class_stations_api.html#abaaea7517fb88c210a539059d5441108">errorOccurred</a>(<span class="keyword">const</span> QString &amp;message);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    QNetworkAccessManager m_manager; </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keyword">const</span> QString BASE_URL = <span class="stringliteral">&quot;https://api.gios.gov.pl/pjp-api/v1/rest&quot;</span>; </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordtype">void</span> loadPage(<span class="keywordtype">int</span> page);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordtype">void</span> onPageLoaded(QNetworkReply *reply, <span class="keywordtype">int</span> page);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>};</div>
+</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclass_stations_api_html_a0b4f0196832b680dc4dd6bac9df6f706"><div class="ttname"><a href="class_stations_api.html#a0b4f0196832b680dc4dd6bac9df6f706">StationsApi::loadStations</a></div><div class="ttdeci">Q_INVOKABLE void loadStations()</div><div class="ttdoc">Rozpoczyna pobieranie listy stacji pomiarowych z API.</div><div class="ttdef"><b>Definicja</b> StationsApi.cpp:16</div></div>
+<div class="ttc" id="aclass_stations_api_html_a2eaa253be597b840d7771544c9dd9d75"><div class="ttname"><a href="class_stations_api.html#a2eaa253be597b840d7771544c9dd9d75">StationsApi::stationsLoaded</a></div><div class="ttdeci">void stationsLoaded()</div><div class="ttdoc">Emitowany gdy wszystkie stacje zostały pobrane.</div></div>
+<div class="ttc" id="aclass_stations_api_html_a40dfa8591e51e56e5e026b918c0043d2"><div class="ttname"><a href="class_stations_api.html#a40dfa8591e51e56e5e026b918c0043d2">StationsApi::stationAdded</a></div><div class="ttdeci">void stationAdded(int id, const QString &amp;name)</div><div class="ttdoc">Emitowany gdy pobrano dane jednej stacji.</div></div>
+<div class="ttc" id="aclass_stations_api_html_abaaea7517fb88c210a539059d5441108"><div class="ttname"><a href="class_stations_api.html#abaaea7517fb88c210a539059d5441108">StationsApi::errorOccurred</a></div><div class="ttdeci">void errorOccurred(const QString &amp;message)</div><div class="ttdoc">Emitowany gdy wystąpi błąd połączenia z serwerem.</div></div>
+<div class="ttc" id="aclass_stations_api_html_ac1fe5e9840f5035b9ede72fd07218db4"><div class="ttname"><a href="class_stations_api.html#ac1fe5e9840f5035b9ede72fd07218db4">StationsApi::StationsApi</a></div><div class="ttdeci">StationsApi(QObject *parent=nullptr)</div><div class="ttdoc">Konstruktor klasy StationsApi.</div><div class="ttdef"><b>Definicja</b> StationsApi.cpp:14</div></div>
+<div class="ttc" id="aclass_stations_api_html_ade95ff6eaf5023d4136ca30d328470fc"><div class="ttname"><a href="class_stations_api.html#ade95ff6eaf5023d4136ca30d328470fc">StationsApi::loadingChanged</a></div><div class="ttdeci">void loadingChanged(bool loading)</div><div class="ttdoc">Emitowany gdy zmienia się stan ładowania.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_da61e3e9a357748887e3ca8d7c5a0c16.html">api</a></li><li class="navelem"><a href="_stations_api_8h.html">StationsApi.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

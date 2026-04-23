@@ -1,6 +1,14 @@
+/**
+ * @file HistoryPage.qml
+ */
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+
+/**
+ * @brief Strona odczytu danych historycznych z lokalnej bazy JSON.
+ */
 
 Item {
     ColumnLayout {
@@ -57,6 +65,9 @@ Item {
         Item { Layout.fillHeight: true }
     }
 
+    /**
+     * @brief Odświeża listę stacji w ComboBoxie z lokalnej bazy.
+     */
     function refreshList() {
         stationCombo.model = history.getSavedStations()
     }

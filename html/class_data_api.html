@@ -1,0 +1,303 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Stacja pogodowa: Dokumentacja klasy DataApi</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Stacja pogodowa
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Szukaj',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('class_data_api.html','','class_data_api-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja klasy DataApi</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Klasa odpowiedzialna za pobieranie danych pomiarowych z API GIOŚ.  
+ <a href="#details">Więcej...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_data_api_8h_source.html">DataApi.h</a>&gt;</code></p>
+<div class="dynheader">
+Diagram dziedziczenia dla DataApi</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="class_data_api.png" alt=""/>
+ </div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-signals" class="groupheader"><a id="signals" name="signals"></a>
+Sygnały</h2></td></tr>
+<tr class="memitem:af4c315f8aeb3cf7903896ea2a4d9ea43" id="r_af4c315f8aeb3cf7903896ea2a4d9ea43"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af4c315f8aeb3cf7903896ea2a4d9ea43">dataLoaded</a> (const QString &amp;sensorName, const QString &amp;stationName, const QString &amp;lastValue, const QString &amp;lastDate, const QString &amp;stats, const QVariantList &amp;measurements)</td></tr>
+<tr class="memdesc:af4c315f8aeb3cf7903896ea2a4d9ea43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emitowany gdy dane pomiarowe zostały przetworzone.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Metody publiczne</h2></td></tr>
+<tr class="memitem:ab6909eb66225f8d8719b5952215885be" id="r_ab6909eb66225f8d8719b5952215885be"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab6909eb66225f8d8719b5952215885be">DataApi</a> (QObject *parent=nullptr)</td></tr>
+<tr class="memdesc:ab6909eb66225f8d8719b5952215885be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Konstruktor klasy <a class="el" href="class_data_api.html" title="Klasa odpowiedzialna za pobieranie danych pomiarowych z API GIOŚ.">DataApi</a>.  <br /></td></tr>
+<tr class="memitem:a348d63a95c303bb2a20af1caba295311" id="r_a348d63a95c303bb2a20af1caba295311"><td class="memItemLeft">Q_INVOKABLE void&#160;</td><td class="memItemRight"><a class="el" href="#a348d63a95c303bb2a20af1caba295311">loadData</a> (int sensorId, const QString &amp;sensorName, const QString &amp;stationName)</td></tr>
+<tr class="memdesc:a348d63a95c303bb2a20af1caba295311"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pobiera dane pomiarowe dla podanego czujnika.  <br /></td></tr>
+<tr class="memitem:afed37ad9919ec86a0d09c5658b058bb0" id="r_afed37ad9919ec86a0d09c5658b058bb0"><td class="memItemLeft"><a class="el" href="struct_parse_result.html">ParseResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#afed37ad9919ec86a0d09c5658b058bb0">parseData</a> (const QJsonArray &amp;arr)</td></tr>
+<tr class="memdesc:afed37ad9919ec86a0d09c5658b058bb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parsuje tablicę JSON z danymi pomiarowymi i oblicza statystyki.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
+<div class="textblock"><p>Klasa odpowiedzialna za pobieranie danych pomiarowych z API GIOŚ. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Dokumentacja konstruktora i destruktora</h2>
+<a id="ab6909eb66225f8d8719b5952215885be" name="ab6909eb66225f8d8719b5952215885be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6909eb66225f8d8719b5952215885be">&#9670;&#160;</a></span>DataApi()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DataApi::DataApi </td>
+          <td>(</td>
+          <td class="paramtype">QObject *</td>          <td class="paramname"><span class="paramname"><em>parent</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Konstruktor klasy <a class="el" href="class_data_api.html" title="Klasa odpowiedzialna za pobieranie danych pomiarowych z API GIOŚ.">DataApi</a>. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">parent</td><td>Wskaźnik na obiekt rodzica. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="af4c315f8aeb3cf7903896ea2a4d9ea43" name="af4c315f8aeb3cf7903896ea2a4d9ea43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4c315f8aeb3cf7903896ea2a4d9ea43">&#9670;&#160;</a></span>dataLoaded</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DataApi::dataLoaded </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>sensorName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>stationName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>lastValue</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>lastDate</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>stats</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QVariantList &amp;</td>          <td class="paramname"><span class="paramname"><em>measurements</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Emitowany gdy dane pomiarowe zostały przetworzone. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sensorName</td><td>Nazwa czujnika. </td></tr>
+    <tr><td class="paramname">stationName</td><td>Nazwa stacji. </td></tr>
+    <tr><td class="paramname">lastValue</td><td>Ostatnia zmierzona wartość. </td></tr>
+    <tr><td class="paramname">lastDate</td><td>Data ostatniego pomiaru. </td></tr>
+    <tr><td class="paramname">stats</td><td>Statystyki: min, max, średnia. </td></tr>
+    <tr><td class="paramname">measurements</td><td>Lista pomiarów. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a348d63a95c303bb2a20af1caba295311" name="a348d63a95c303bb2a20af1caba295311"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a348d63a95c303bb2a20af1caba295311">&#9670;&#160;</a></span>loadData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DataApi::loadData </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>sensorId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>sensorName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>stationName</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pobiera dane pomiarowe dla podanego czujnika. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sensorId</td><td>Identyfikator stanowiska pomiarowego. </td></tr>
+    <tr><td class="paramname">sensorName</td><td>Nazwa mierzonego wskaźnika. </td></tr>
+    <tr><td class="paramname">stationName</td><td>Nazwa stacji pomiarowej. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afed37ad9919ec86a0d09c5658b058bb0" name="afed37ad9919ec86a0d09c5658b058bb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afed37ad9919ec86a0d09c5658b058bb0">&#9670;&#160;</a></span>parseData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_parse_result.html">ParseResult</a> DataApi::parseData </td>
+          <td>(</td>
+          <td class="paramtype">const QJsonArray &amp;</td>          <td class="paramname"><span class="paramname"><em>arr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Parsuje tablicę JSON z danymi pomiarowymi i oblicza statystyki. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">arr</td><td>Tablica JSON z pomiarami. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>Struktura <a class="el" href="struct_parse_result.html" title="Struktura przechowująca wyniki parsowania danych pomiarowych.">ParseResult</a> z wynikami. </dd></dl>
+
+</div>
+</div>
+<hr/>Dokumentacja dla tej klasy została wygenerowana z plików:<ul>
+<li>src/api/<a class="el" href="_data_api_8h_source.html">DataApi.h</a></li>
+<li>src/api/<a class="el" href="_data_api_8cpp.html">DataApi.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_data_api.html">DataApi</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

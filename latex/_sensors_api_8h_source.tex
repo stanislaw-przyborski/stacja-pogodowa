@@ -1,0 +1,40 @@
+\doxysection{Sensors\+Api.\+h}
+\hypertarget{_sensors_api_8h_source}{}\label{_sensors_api_8h_source}\index{src/api/SensorsApi.h@{src/api/SensorsApi.h}}
+\doxymbox{\hyperlink{_sensors_api_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ SENSORSAPI\_H}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ SENSORSAPI\_H}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <QNetworkAccessManager>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <QNetworkReply>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_sensors_api_ae45695794e1209a9bd27547f6bc01660}{SensorsApi}}\ :\ \textcolor{keyword}{public}\ QObject}
+\DoxyCodeLine{00020\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{00022\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{class_sensors_api_ae45695794e1209a9bd27547f6bc01660}{SensorsApi}}(QObject\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00034\ \ \ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_sensors_api_ac2163869aa0cbd2f52574ca5032c18a9}{loadSensors}}(\textcolor{keywordtype}{int}\ stationId,\ \textcolor{keyword}{const}\ QString\ \&stationName);}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ signals:}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_sensors_api_a7cda8f8a3465e39547049b822842aa90}{sensorsCleared}}();}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_sensors_api_abf5744b2630ebb73998d8d0e52eba20f}{sensorAdded}}(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keyword}{const}\ QString\ \&name);}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_sensors_api_a883e25b28db9343f8b75511ab90b5ec0}{sensorsLoaded}}(\textcolor{keyword}{const}\ QString\ \&stationName);}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_sensors_api_a97985cbadbd46291707c73a3af2f6937}{errorOccurred}}(\textcolor{keyword}{const}\ QString\ \&message);}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00060\ \ \ \ \ QNetworkAccessManager\ m\_manager;\ }
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keyword}{const}\ QString\ BASE\_URL\ =\ \textcolor{stringliteral}{"{}https://api.gios.gov.pl/pjp-\/api/v1/rest"{}};\ }
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordtype}{void}\ onSensorsLoaded(QNetworkReply\ *reply,\ \textcolor{keyword}{const}\ QString\ \&stationName);}
+\DoxyCodeLine{00069\ \};}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

@@ -1,3 +1,8 @@
+/**
+ * @file main.cpp
+ * @brief Punkt startowy aplikacji
+ */
+
 #include <QApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>

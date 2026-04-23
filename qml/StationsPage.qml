@@ -1,10 +1,24 @@
+/**
+ * @file StationsPage.qml
+ */
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+/**
+ * @brief Strona wyboru stacji pomiarowej z wyszukiwaniem.
+ */
+
 Item {
+    /** @brief Tablica przechowująca wszystkie stacje w pamięci. */
     property var allStations: []
 
+    /**
+     * @brief Filtruje stacje po wpisanym tekście w wyszukiwarce.
+     *
+     * Porównuje tekst z pola wyszukiwania z nazwami stacji i wyświetla tylko pasujące wyniki.
+     */
     function filterStations() {
         stationsModel.clear()
         var query = searchField.text.toLowerCase()
@@ -22,14 +36,11 @@ Item {
         anchors.fill: parent
         anchors.margins: 10
 
-        RowLayout {
+        TextField {
+            id: searchField
+            placeholderText: "Wpisz nazwę miasta"
             Layout.fillWidth: true
-            TextField {
-                id: searchField
-                placeholderText: "Wpisz nazwę miasta"
-                Layout.fillWidth: true
-                onTextChanged: filterStations()
-            }
+            onTextChanged: filterStations()
         }
 
         Label {
@@ -39,6 +50,19 @@ Item {
             font.pixelSize: 18
             wrapMode: Text.Wrap
             Layout.fillWidth: true
+            visible: text !== ""
+        }
+
+        Button {
+            text: "Odśwież"
+            font.pixelSize: 16
+            visible: errorLabel.text !== ""
+            onClicked: {
+                allStations = []
+                stationsModel.clear()
+                errorLabel.text = ""
+                stationsApi.loadStations()
+            }
         }
 
         ListView {

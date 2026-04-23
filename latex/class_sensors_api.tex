@@ -1,0 +1,145 @@
+\doxysection{Dokumentacja klasy Sensors\+Api}
+\hypertarget{class_sensors_api}{}\label{class_sensors_api}\index{SensorsApi@{SensorsApi}}
+
+
+Klasa odpowiedzialna za pobieranie listy czujników dla wybranej stacji z API GIOŚ.  
+
+
+
+
+{\ttfamily \+\#include $<$Sensors\+Api.\+h$>$}
+
+Diagram dziedziczenia dla Sensors\+Api\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_sensors_api}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Sygnały}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_sensors_api_a7cda8f8a3465e39547049b822842aa90}{sensors\+Cleared}} ()
+\begin{DoxyCompactList}\small\item\em Emitowany przed załadowaniem nowych czujników. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_sensors_api_abf5744b2630ebb73998d8d0e52eba20f}{sensor\+Added}} (int id, const QString \&name)
+\begin{DoxyCompactList}\small\item\em Emitowany gdy pobrano dane jednego czujnika. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_sensors_api_a883e25b28db9343f8b75511ab90b5ec0}{sensors\+Loaded}} (const QString \&station\+Name)
+\begin{DoxyCompactList}\small\item\em Emitowany gdy wszystkie czujniki zostały pobrane. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_sensors_api_a97985cbadbd46291707c73a3af2f6937}{error\+Occurred}} (const QString \&message)
+\begin{DoxyCompactList}\small\item\em Emitowany gdy wystąpi błąd połączenia. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_sensors_api_ae45695794e1209a9bd27547f6bc01660}{Sensors\+Api}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Konstruktor klasy \doxylink{class_sensors_api}{Sensors\+Api}. \end{DoxyCompactList}\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_sensors_api_ac2163869aa0cbd2f52574ca5032c18a9}{load\+Sensors}} (int station\+Id, const QString \&station\+Name)
+\begin{DoxyCompactList}\small\item\em Pobiera listę czujników dla podanej stacji. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Klasa odpowiedzialna za pobieranie listy czujników dla wybranej stacji z API GIOŚ. 
+
+Dla wybranej stacji pomiarowej pobiera listę dostępnych czujników i parsuje odpowiedź JSON w osobnym wątku (Qt\+Concurrent). 
+
+\label{doc-constructors}
+\Hypertarget{class_sensors_api_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{class_sensors_api_ae45695794e1209a9bd27547f6bc01660}\index{SensorsApi@{SensorsApi}!SensorsApi@{SensorsApi}}
+\index{SensorsApi@{SensorsApi}!SensorsApi@{SensorsApi}}
+\doxysubsubsection{\texorpdfstring{SensorsApi()}{SensorsApi()}}
+{\footnotesize\ttfamily \label{class_sensors_api_ae45695794e1209a9bd27547f6bc01660} 
+Sensors\+Api::\+\+Sensors\+Api (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Konstruktor klasy \doxylink{class_sensors_api}{Sensors\+Api}. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em parent} & Wskaźnik na obiekt rodzica. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{class_sensors_api_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_sensors_api_a97985cbadbd46291707c73a3af2f6937}\index{SensorsApi@{SensorsApi}!errorOccurred@{errorOccurred}}
+\index{errorOccurred@{errorOccurred}!SensorsApi@{SensorsApi}}
+\doxysubsubsection{\texorpdfstring{errorOccurred}{errorOccurred}}
+{\footnotesize\ttfamily \label{class_sensors_api_a97985cbadbd46291707c73a3af2f6937} 
+void Sensors\+Api::\+error\+Occurred (\begin{DoxyParamCaption}\item[{const QString \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Emitowany gdy wystąpi błąd połączenia. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em message} & Treść komunikatu błędu. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_sensors_api_ac2163869aa0cbd2f52574ca5032c18a9}\index{SensorsApi@{SensorsApi}!loadSensors@{loadSensors}}
+\index{loadSensors@{loadSensors}!SensorsApi@{SensorsApi}}
+\doxysubsubsection{\texorpdfstring{loadSensors()}{loadSensors()}}
+{\footnotesize\ttfamily \label{class_sensors_api_ac2163869aa0cbd2f52574ca5032c18a9} 
+void Sensors\+Api::\+load\+Sensors (\begin{DoxyParamCaption}\item[{int}]{station\+Id}{, }\item[{const QString \&}]{station\+Name}{}\end{DoxyParamCaption})}
+
+
+
+Pobiera listę czujników dla podanej stacji. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em station\+Id} & Identyfikator stacji pomiarowej. \\
+\hline
+{\em station\+Name} & Nazwa stacji. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_sensors_api_abf5744b2630ebb73998d8d0e52eba20f}\index{SensorsApi@{SensorsApi}!sensorAdded@{sensorAdded}}
+\index{sensorAdded@{sensorAdded}!SensorsApi@{SensorsApi}}
+\doxysubsubsection{\texorpdfstring{sensorAdded}{sensorAdded}}
+{\footnotesize\ttfamily \label{class_sensors_api_abf5744b2630ebb73998d8d0e52eba20f} 
+void Sensors\+Api::\+sensor\+Added (\begin{DoxyParamCaption}\item[{int}]{id}{, }\item[{const QString \&}]{name}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Emitowany gdy pobrano dane jednego czujnika. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em id} & Identyfikator stanowiska pomiarowego. \\
+\hline
+{\em name} & Nazwa mierzonego wskaźnika (np. "{}\+PM10"{}). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_sensors_api_a7cda8f8a3465e39547049b822842aa90}\index{SensorsApi@{SensorsApi}!sensorsCleared@{sensorsCleared}}
+\index{sensorsCleared@{sensorsCleared}!SensorsApi@{SensorsApi}}
+\doxysubsubsection{\texorpdfstring{sensorsCleared}{sensorsCleared}}
+{\footnotesize\ttfamily \label{class_sensors_api_a7cda8f8a3465e39547049b822842aa90} 
+void Sensors\+Api::\+sensors\+Cleared (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Emitowany przed załadowaniem nowych czujników. 
+
+\Hypertarget{class_sensors_api_a883e25b28db9343f8b75511ab90b5ec0}\index{SensorsApi@{SensorsApi}!sensorsLoaded@{sensorsLoaded}}
+\index{sensorsLoaded@{sensorsLoaded}!SensorsApi@{SensorsApi}}
+\doxysubsubsection{\texorpdfstring{sensorsLoaded}{sensorsLoaded}}
+{\footnotesize\ttfamily \label{class_sensors_api_a883e25b28db9343f8b75511ab90b5ec0} 
+void Sensors\+Api::\+sensors\+Loaded (\begin{DoxyParamCaption}\item[{const QString \&}]{station\+Name}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Emitowany gdy wszystkie czujniki zostały pobrane. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em station\+Name} & Nazwa stacji. \\
+\hline
+\end{DoxyParams}
+
+
+Dokumentacja dla tej klasy została wygenerowana z plików:\+\begin{DoxyCompactItemize}
+\item 
+src/\+api/\+\doxymbox{\hyperlink{_sensors_api_8h}{Sensors\+Api.\+h}}\item 
+src/\+api/\+\doxymbox{\hyperlink{_sensors_api_8cpp}{Sensors\+Api.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,375 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Stacja pogodowa: Dokumentacja klasy History</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Stacja pogodowa
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Szukaj',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('class_history.html','','class_history-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja klasy History</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Klasa odpowiedzialna za zapis i odczyt danych pomiarowych z lokalnej bazy JSON.  
+ <a href="#details">Więcej...</a></p>
+
+<p><code>#include &lt;<a class="el" href="history_8h_source.html">history.h</a>&gt;</code></p>
+<div class="dynheader">
+Diagram dziedziczenia dla History</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="class_history.png" alt=""/>
+ </div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-signals" class="groupheader"><a id="signals" name="signals"></a>
+Sygnały</h2></td></tr>
+<tr class="memitem:a305ae22431845f75919df7110edc24f0" id="r_a305ae22431845f75919df7110edc24f0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a305ae22431845f75919df7110edc24f0">historyLoaded</a> (const QString &amp;sensorName, const QString &amp;stationName, const QVariantList &amp;measurements)</td></tr>
+<tr class="memdesc:a305ae22431845f75919df7110edc24f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emitowany po wczytaniu danych historycznych z bazy.  <br /></td></tr>
+<tr class="memitem:a593a03277e4a1ca3cf3159629b6eb54d" id="r_a593a03277e4a1ca3cf3159629b6eb54d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a593a03277e4a1ca3cf3159629b6eb54d">dataSaved</a> (const QString &amp;message)</td></tr>
+<tr class="memdesc:a593a03277e4a1ca3cf3159629b6eb54d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emitowany po zapisaniu danych do bazy.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Metody publiczne</h2></td></tr>
+<tr class="memitem:a2e239f2a5d762969332193c84f97fa3c" id="r_a2e239f2a5d762969332193c84f97fa3c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2e239f2a5d762969332193c84f97fa3c">History</a> (QObject *parent=nullptr)</td></tr>
+<tr class="memdesc:a2e239f2a5d762969332193c84f97fa3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Konstruktor — inicjalizuje obiekt i ustala lokalizację zapisu dla pliku measurements.json.  <br /></td></tr>
+<tr class="memitem:a61fbfc6d1d8ffb016e4b0543a437831e" id="r_a61fbfc6d1d8ffb016e4b0543a437831e"><td class="memItemLeft">Q_INVOKABLE void&#160;</td><td class="memItemRight"><a class="el" href="#a61fbfc6d1d8ffb016e4b0543a437831e">saveData</a> (const QString &amp;stationName, const QString &amp;sensorName, const QVariantList &amp;measurements)</td></tr>
+<tr class="memdesc:a61fbfc6d1d8ffb016e4b0543a437831e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zapisuje dane pomiarowe do lokalnej bazy JSON.  <br /></td></tr>
+<tr class="memitem:a3528b79f988219673f4326ae77069725" id="r_a3528b79f988219673f4326ae77069725"><td class="memItemLeft">Q_INVOKABLE void&#160;</td><td class="memItemRight"><a class="el" href="#a3528b79f988219673f4326ae77069725">loadData</a> (const QString &amp;stationName, const QString &amp;sensorName)</td></tr>
+<tr class="memdesc:a3528b79f988219673f4326ae77069725"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wczytuje dane pomiarowe z lokalnej bazy JSON.  <br /></td></tr>
+<tr class="memitem:aa4315ba83fd8a3240103936e09f0f962" id="r_aa4315ba83fd8a3240103936e09f0f962"><td class="memItemLeft">Q_INVOKABLE QStringList&#160;</td><td class="memItemRight"><a class="el" href="#aa4315ba83fd8a3240103936e09f0f962">getSavedStations</a> ()</td></tr>
+<tr class="memdesc:aa4315ba83fd8a3240103936e09f0f962"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zwraca listę nazw stacji zapisanych w bazie.  <br /></td></tr>
+<tr class="memitem:ad2cde4d6919aa7db79085c36d96a8ae0" id="r_ad2cde4d6919aa7db79085c36d96a8ae0"><td class="memItemLeft">Q_INVOKABLE QStringList&#160;</td><td class="memItemRight"><a class="el" href="#ad2cde4d6919aa7db79085c36d96a8ae0">getSavedSensors</a> (const QString &amp;stationName)</td></tr>
+<tr class="memdesc:ad2cde4d6919aa7db79085c36d96a8ae0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zwraca listę nazw czujników zapisanych dla danej stacji.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
+<div class="textblock"><p>Klasa odpowiedzialna za zapis i odczyt danych pomiarowych z lokalnej bazy JSON. </p>
+<p>Dane przechowywane są w pliku measurements.json. Zapis danych wykonywany jest w osobnym wątku (QtConcurrent). </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Dokumentacja konstruktora i destruktora</h2>
+<a id="a2e239f2a5d762969332193c84f97fa3c" name="a2e239f2a5d762969332193c84f97fa3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e239f2a5d762969332193c84f97fa3c">&#9670;&#160;</a></span>History()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">History::History </td>
+          <td>(</td>
+          <td class="paramtype">QObject *</td>          <td class="paramname"><span class="paramname"><em>parent</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Konstruktor — inicjalizuje obiekt i ustala lokalizację zapisu dla pliku measurements.json. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">parent</td><td>Wskaźnik na obiekt rodzica. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="a593a03277e4a1ca3cf3159629b6eb54d" name="a593a03277e4a1ca3cf3159629b6eb54d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a593a03277e4a1ca3cf3159629b6eb54d">&#9670;&#160;</a></span>dataSaved</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void History::dataSaved </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>message</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Emitowany po zapisaniu danych do bazy. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">message</td><td>Komunikat o wyniku zapisu. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad2cde4d6919aa7db79085c36d96a8ae0" name="ad2cde4d6919aa7db79085c36d96a8ae0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2cde4d6919aa7db79085c36d96a8ae0">&#9670;&#160;</a></span>getSavedSensors()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QStringList History::getSavedSensors </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>stationName</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Zwraca listę nazw czujników zapisanych dla danej stacji. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stationName</td><td>Nazwa stacji. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>Lista nazw czujników. </dd></dl>
+
+</div>
+</div>
+<a id="aa4315ba83fd8a3240103936e09f0f962" name="aa4315ba83fd8a3240103936e09f0f962"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4315ba83fd8a3240103936e09f0f962">&#9670;&#160;</a></span>getSavedStations()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QStringList History::getSavedStations </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Zwraca listę nazw stacji zapisanych w bazie. </p>
+<dl class="section return"><dt>Zwraca</dt><dd>Lista nazw stacji. </dd></dl>
+
+</div>
+</div>
+<a id="a305ae22431845f75919df7110edc24f0" name="a305ae22431845f75919df7110edc24f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a305ae22431845f75919df7110edc24f0">&#9670;&#160;</a></span>historyLoaded</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void History::historyLoaded </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>sensorName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>stationName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QVariantList &amp;</td>          <td class="paramname"><span class="paramname"><em>measurements</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Emitowany po wczytaniu danych historycznych z bazy. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sensorName</td><td>Nazwa czujnika. </td></tr>
+    <tr><td class="paramname">stationName</td><td>Nazwa stacji. </td></tr>
+    <tr><td class="paramname">measurements</td><td>Lista pomiarów. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3528b79f988219673f4326ae77069725" name="a3528b79f988219673f4326ae77069725"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3528b79f988219673f4326ae77069725">&#9670;&#160;</a></span>loadData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void History::loadData </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>stationName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>sensorName</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Wczytuje dane pomiarowe z lokalnej bazy JSON. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stationName</td><td>Nazwa stacji pomiarowej. </td></tr>
+    <tr><td class="paramname">sensorName</td><td>Nazwa czujnika. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a61fbfc6d1d8ffb016e4b0543a437831e" name="a61fbfc6d1d8ffb016e4b0543a437831e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61fbfc6d1d8ffb016e4b0543a437831e">&#9670;&#160;</a></span>saveData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void History::saveData </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>stationName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>sensorName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QVariantList &amp;</td>          <td class="paramname"><span class="paramname"><em>measurements</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Zapisuje dane pomiarowe do lokalnej bazy JSON. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stationName</td><td>Nazwa stacji pomiarowej. </td></tr>
+    <tr><td class="paramname">sensorName</td><td>Nazwa czujnika. </td></tr>
+    <tr><td class="paramname">measurements</td><td>Lista pomiarów. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<hr/>Dokumentacja dla tej klasy została wygenerowana z plików:<ul>
+<li>src/database/<a class="el" href="history_8h_source.html">history.h</a></li>
+<li>src/database/<a class="el" href="history_8cpp.html">history.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_history.html">History</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

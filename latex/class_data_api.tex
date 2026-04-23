@@ -1,0 +1,127 @@
+\doxysection{Dokumentacja klasy Data\+Api}
+\hypertarget{class_data_api}{}\label{class_data_api}\index{DataApi@{DataApi}}
+
+
+Klasa odpowiedzialna za pobieranie danych pomiarowych z API GIOŚ.  
+
+
+
+
+{\ttfamily \+\#include $<$Data\+Api.\+h$>$}
+
+Diagram dziedziczenia dla Data\+Api\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_data_api}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Sygnały}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_data_api_af4c315f8aeb3cf7903896ea2a4d9ea43}{data\+Loaded}} (const QString \&sensor\+Name, const QString \&station\+Name, const QString \&last\+Value, const QString \&last\+Date, const QString \&stats, const QVariant\+List \&measurements)
+\begin{DoxyCompactList}\small\item\em Emitowany gdy dane pomiarowe zostały przetworzone. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_data_api_ab6909eb66225f8d8719b5952215885be}{Data\+Api}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Konstruktor klasy \doxylink{class_data_api}{Data\+Api}. \end{DoxyCompactList}\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_data_api_a348d63a95c303bb2a20af1caba295311}{load\+Data}} (int sensor\+Id, const QString \&sensor\+Name, const QString \&station\+Name)
+\begin{DoxyCompactList}\small\item\em Pobiera dane pomiarowe dla podanego czujnika. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{struct_parse_result}{Parse\+Result}} \doxymbox{\hyperlink{class_data_api_afed37ad9919ec86a0d09c5658b058bb0}{parse\+Data}} (const QJson\+Array \&arr)
+\begin{DoxyCompactList}\small\item\em Parsuje tablicę JSON z danymi pomiarowymi i oblicza statystyki. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Klasa odpowiedzialna za pobieranie danych pomiarowych z API GIOŚ. 
+
+\label{doc-constructors}
+\Hypertarget{class_data_api_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{class_data_api_ab6909eb66225f8d8719b5952215885be}\index{DataApi@{DataApi}!DataApi@{DataApi}}
+\index{DataApi@{DataApi}!DataApi@{DataApi}}
+\doxysubsubsection{\texorpdfstring{DataApi()}{DataApi()}}
+{\footnotesize\ttfamily \label{class_data_api_ab6909eb66225f8d8719b5952215885be} 
+Data\+Api::\+\+Data\+Api (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Konstruktor klasy \doxylink{class_data_api}{Data\+Api}. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em parent} & Wskaźnik na obiekt rodzica. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{class_data_api_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_data_api_af4c315f8aeb3cf7903896ea2a4d9ea43}\index{DataApi@{DataApi}!dataLoaded@{dataLoaded}}
+\index{dataLoaded@{dataLoaded}!DataApi@{DataApi}}
+\doxysubsubsection{\texorpdfstring{dataLoaded}{dataLoaded}}
+{\footnotesize\ttfamily \label{class_data_api_af4c315f8aeb3cf7903896ea2a4d9ea43} 
+void Data\+Api::\+data\+Loaded (\begin{DoxyParamCaption}\item[{const QString \&}]{sensor\+Name}{, }\item[{const QString \&}]{station\+Name}{, }\item[{const QString \&}]{last\+Value}{, }\item[{const QString \&}]{last\+Date}{, }\item[{const QString \&}]{stats}{, }\item[{const QVariant\+List \&}]{measurements}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Emitowany gdy dane pomiarowe zostały przetworzone. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em sensor\+Name} & Nazwa czujnika. \\
+\hline
+{\em station\+Name} & Nazwa stacji. \\
+\hline
+{\em last\+Value} & Ostatnia zmierzona wartość. \\
+\hline
+{\em last\+Date} & Data ostatniego pomiaru. \\
+\hline
+{\em stats} & Statystyki:\+ min, max, średnia. \\
+\hline
+{\em measurements} & Lista pomiarów. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_data_api_a348d63a95c303bb2a20af1caba295311}\index{DataApi@{DataApi}!loadData@{loadData}}
+\index{loadData@{loadData}!DataApi@{DataApi}}
+\doxysubsubsection{\texorpdfstring{loadData()}{loadData()}}
+{\footnotesize\ttfamily \label{class_data_api_a348d63a95c303bb2a20af1caba295311} 
+void Data\+Api::\+load\+Data (\begin{DoxyParamCaption}\item[{int}]{sensor\+Id}{, }\item[{const QString \&}]{sensor\+Name}{, }\item[{const QString \&}]{station\+Name}{}\end{DoxyParamCaption})}
+
+
+
+Pobiera dane pomiarowe dla podanego czujnika. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em sensor\+Id} & Identyfikator stanowiska pomiarowego. \\
+\hline
+{\em sensor\+Name} & Nazwa mierzonego wskaźnika. \\
+\hline
+{\em station\+Name} & Nazwa stacji pomiarowej. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_data_api_afed37ad9919ec86a0d09c5658b058bb0}\index{DataApi@{DataApi}!parseData@{parseData}}
+\index{parseData@{parseData}!DataApi@{DataApi}}
+\doxysubsubsection{\texorpdfstring{parseData()}{parseData()}}
+{\footnotesize\ttfamily \label{class_data_api_afed37ad9919ec86a0d09c5658b058bb0} 
+\doxymbox{\hyperlink{struct_parse_result}{Parse\+Result}} Data\+Api::\+parse\+Data (\begin{DoxyParamCaption}\item[{const QJson\+Array \&}]{arr}{}\end{DoxyParamCaption})}
+
+
+
+Parsuje tablicę JSON z danymi pomiarowymi i oblicza statystyki. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em arr} & Tablica JSON z pomiarami. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+Struktura \doxylink{struct_parse_result}{Parse\+Result} z wynikami. 
+\end{DoxyReturn}
+
+
+Dokumentacja dla tej klasy została wygenerowana z plików:\+\begin{DoxyCompactItemize}
+\item 
+src/\+api/\+\doxymbox{\hyperlink{_data_api_8h}{Data\+Api.\+h}}\item 
+src/\+api/\+\doxymbox{\hyperlink{_data_api_8cpp}{Data\+Api.\+cpp}}\end{DoxyCompactItemize}

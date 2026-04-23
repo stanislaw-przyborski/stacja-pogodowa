@@ -1,0 +1,138 @@
+\doxysection{Dokumentacja klasy Stations\+Api}
+\hypertarget{class_stations_api}{}\label{class_stations_api}\index{StationsApi@{StationsApi}}
+
+
+Klasa odpowiedzialna za pobieranie listy stacji pomiarowych z API GIOŚ.  
+
+
+
+
+{\ttfamily \+\#include $<$Stations\+Api.\+h$>$}
+
+Diagram dziedziczenia dla Stations\+Api\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_stations_api}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Sygnały}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_stations_api_a40dfa8591e51e56e5e026b918c0043d2}{station\+Added}} (int id, const QString \&name)
+\begin{DoxyCompactList}\small\item\em Emitowany gdy pobrano dane jednej stacji. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_stations_api_a2eaa253be597b840d7771544c9dd9d75}{stations\+Loaded}} ()
+\begin{DoxyCompactList}\small\item\em Emitowany gdy wszystkie stacje zostały pobrane. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_stations_api_ade95ff6eaf5023d4136ca30d328470fc}{loading\+Changed}} (bool loading)
+\begin{DoxyCompactList}\small\item\em Emitowany gdy zmienia się stan ładowania. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_stations_api_abaaea7517fb88c210a539059d5441108}{error\+Occurred}} (const QString \&message)
+\begin{DoxyCompactList}\small\item\em Emitowany gdy wystąpi błąd połączenia z serwerem. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_stations_api_ac1fe5e9840f5035b9ede72fd07218db4}{Stations\+Api}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Konstruktor klasy \doxylink{class_stations_api}{Stations\+Api}. \end{DoxyCompactList}\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_stations_api_a0b4f0196832b680dc4dd6bac9df6f706}{load\+Stations}} ()
+\begin{DoxyCompactList}\small\item\em Rozpoczyna pobieranie listy stacji pomiarowych z API. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Klasa odpowiedzialna za pobieranie listy stacji pomiarowych z API GIOŚ. 
+
+Komunikuje się z REST API GIOŚ, pobiera listę stacji pomiarowych z obsługą paginacji i parsuje odpowiedź JSON w osobnym wątku (Qt\+Concurrent). 
+
+\label{doc-constructors}
+\Hypertarget{class_stations_api_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{class_stations_api_ac1fe5e9840f5035b9ede72fd07218db4}\index{StationsApi@{StationsApi}!StationsApi@{StationsApi}}
+\index{StationsApi@{StationsApi}!StationsApi@{StationsApi}}
+\doxysubsubsection{\texorpdfstring{StationsApi()}{StationsApi()}}
+{\footnotesize\ttfamily \label{class_stations_api_ac1fe5e9840f5035b9ede72fd07218db4} 
+Stations\+Api::\+\+Stations\+Api (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Konstruktor klasy \doxylink{class_stations_api}{Stations\+Api}. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em parent} & Wskaźnik na obiekt rodzica. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{class_stations_api_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_stations_api_abaaea7517fb88c210a539059d5441108}\index{StationsApi@{StationsApi}!errorOccurred@{errorOccurred}}
+\index{errorOccurred@{errorOccurred}!StationsApi@{StationsApi}}
+\doxysubsubsection{\texorpdfstring{errorOccurred}{errorOccurred}}
+{\footnotesize\ttfamily \label{class_stations_api_abaaea7517fb88c210a539059d5441108} 
+void Stations\+Api::\+error\+Occurred (\begin{DoxyParamCaption}\item[{const QString \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Emitowany gdy wystąpi błąd połączenia z serwerem. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em message} & Treść komunikatu błędu. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_stations_api_ade95ff6eaf5023d4136ca30d328470fc}\index{StationsApi@{StationsApi}!loadingChanged@{loadingChanged}}
+\index{loadingChanged@{loadingChanged}!StationsApi@{StationsApi}}
+\doxysubsubsection{\texorpdfstring{loadingChanged}{loadingChanged}}
+{\footnotesize\ttfamily \label{class_stations_api_ade95ff6eaf5023d4136ca30d328470fc} 
+void Stations\+Api::\+loading\+Changed (\begin{DoxyParamCaption}\item[{bool}]{loading}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Emitowany gdy zmienia się stan ładowania. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em loading} & True gdy trwa pobieranie, false gdy zakończone. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_stations_api_a0b4f0196832b680dc4dd6bac9df6f706}\index{StationsApi@{StationsApi}!loadStations@{loadStations}}
+\index{loadStations@{loadStations}!StationsApi@{StationsApi}}
+\doxysubsubsection{\texorpdfstring{loadStations()}{loadStations()}}
+{\footnotesize\ttfamily \label{class_stations_api_a0b4f0196832b680dc4dd6bac9df6f706} 
+void Stations\+Api::\+load\+Stations (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Rozpoczyna pobieranie listy stacji pomiarowych z API. 
+
+Wywołuje load\+Page(0) i emituje \doxylink{class_stations_api_a40dfa8591e51e56e5e026b918c0043d2}{station\+Added()} dla każdej stacji. Po zakończeniu emituje \doxylink{class_stations_api_a2eaa253be597b840d7771544c9dd9d75}{stations\+Loaded()}. \Hypertarget{class_stations_api_a40dfa8591e51e56e5e026b918c0043d2}\index{StationsApi@{StationsApi}!stationAdded@{stationAdded}}
+\index{stationAdded@{stationAdded}!StationsApi@{StationsApi}}
+\doxysubsubsection{\texorpdfstring{stationAdded}{stationAdded}}
+{\footnotesize\ttfamily \label{class_stations_api_a40dfa8591e51e56e5e026b918c0043d2} 
+void Stations\+Api::\+station\+Added (\begin{DoxyParamCaption}\item[{int}]{id}{, }\item[{const QString \&}]{name}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Emitowany gdy pobrano dane jednej stacji. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em id} & Identyfikator stacji. \\
+\hline
+{\em name} & Nazwa stacji z miastem. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_stations_api_a2eaa253be597b840d7771544c9dd9d75}\index{StationsApi@{StationsApi}!stationsLoaded@{stationsLoaded}}
+\index{stationsLoaded@{stationsLoaded}!StationsApi@{StationsApi}}
+\doxysubsubsection{\texorpdfstring{stationsLoaded}{stationsLoaded}}
+{\footnotesize\ttfamily \label{class_stations_api_a2eaa253be597b840d7771544c9dd9d75} 
+void Stations\+Api::\+stations\+Loaded (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Emitowany gdy wszystkie stacje zostały pobrane. 
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z plików:\+\begin{DoxyCompactItemize}
+\item 
+src/\+api/\+\doxymbox{\hyperlink{_stations_api_8h}{Stations\+Api.\+h}}\item 
+src/\+api/\+\doxymbox{\hyperlink{_stations_api_8cpp}{Stations\+Api.\+cpp}}\end{DoxyCompactItemize}

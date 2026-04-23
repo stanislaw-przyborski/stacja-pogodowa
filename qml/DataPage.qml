@@ -1,59 +1,91 @@
+/**
+ * @file DataPage.qml
+ */
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtCharts
 
+/**
+ * @brief Strona wyświetlania danych pomiarowych z wykresem QtCharts.
+ */
+
 Item {
+    /** @brief Pomiary do zapisu w historii (z API). */
     property var currentMeasurements: []
-    property var chartPoints: []
+    /** @brief Wszystkie punkty (pełna lista do filtrowania). */
     property var allPoints: []
+    /** @brief Nazwa aktualnej stacji. */
     property string currentStation: ""
+    /** @brief Nazwa aktualnego czujnika. */
     property string currentSensor: ""
+    /** @brief Czy wyświetlamy dane z historii (true) czy z API (false). */
     property bool isHistory: false
 
+    /**
+     * @brief Rysuje wykres z podanych pomiarów.
+     *
+     * Sortuje dane chronologicznie, dodaje punkty na wykres,
+     * wypełnia ComboBooxy filtra dat i ustawia zakresy osi.
+     *
+     * @param measurements Tablica pomiarów.
+     */
+
     function drawChart(measurements) {
+        // Wyczyść stary wykres
         lineSeries.clear()
 
+        // Jeśli brak danych nic nie rysuj
         if (measurements.length === 0) return
 
+        //Sortowanie danych chronologicznie, żeby linia szła od lewej do prawej
         measurements.sort(function(a, b) {
             return a.date < b.date ? -1 : a.date > b.date ? 1 : 0
         })
 
-        var dates = []
-        var dateSet = {}
+        var dates = [] // Unikalne daty do ComboBoxów
+        var dateSet = {} // pomocnicza zmienna do sprawdzania duplikatów dat
         var minVal = 1e9, maxVal = -1e9
         var minTime = null, maxTime = null
 
+        // Dodawanie pomiarów na wykres
         for (var i = 0; i < measurements.length; i++) {
+            // Zamiana stringa daty na obiekt Date
             var dt = new Date(measurements[i].date.replace(" ", "T"))
             var val = measurements[i].value
 
+            // Dodaj punkty na wykres
             lineSeries.append(dt.getTime(), val)
 
+            // Aktualizuj zakresy osi
             if (val < minVal) minVal = val
             if (val > maxVal) maxVal = val
             if (minTime === null || dt < minTime) minTime = dt
             if (maxTime === null || dt > maxTime) maxTime = dt
 
+            // Zbieraj unikalne daty do ComboBoxów do filtrowania
             var day = measurements[i].date.substring(0, 10)
             if (!dateSet[day]) {
                 dateSet[day] = true
                 dates.push(day)
             }
 
+            // Zapisz punkt do allPoint, żeby móc filtrować
             allPoints.push({
                 date: measurements[i].date,
                 value: val
             })
         }
 
+        // Wypełnij ComobBoxy filtra dat
         dates.sort()
         fromDate.model = dates
         toDate.model = dates
         fromDate.currentIndex = 0
         toDate.currentIndex = dates.length - 1
 
+        // Ustaw zakres osi
         axisX.min = minTime
         axisX.max = maxTime
         var range = maxVal - minVal
@@ -61,6 +93,13 @@ Item {
         axisY.min = minVal - range * 0.05
         axisY.max = maxVal + range * 0.05
     }
+
+    /**
+     * @brief Filtruje wykres po wybranym zakresie dat z ComboBoxów.
+     *
+     * Przerysowuje wykres tylko z pomiarami mieszczącymi się
+     * w zakresie dat wybranym przez użytkownika.
+     */
 
     function filterChart() {
         lineSeries.clear()
@@ -70,6 +109,7 @@ Item {
         var minVal = 1e9, maxVal = -1e9
         var minTime = null, maxTime = null
 
+        // Dodaj tylko punkty pasujące do zakresu dat
         for (var i = 0; i < allPoints.length; i++) {
             var day = allPoints[i].date.substring(0, 10)
             if (day >= from && day <= to) {
@@ -77,6 +117,7 @@ Item {
                 var val = allPoints[i].value
                 lineSeries.append(dt.getTime(), val)
 
+                // Aktualizuj zakresy osi
                 if (val < minVal) minVal = val
                 if (val > maxVal) maxVal = val
                 if (minTime === null || dt < minTime) minTime = dt
@@ -84,6 +125,7 @@ Item {
             }
         }
 
+        // Przeskalowanie osi dla przefiltrowanych danych
         if (minTime !== null) {
             axisX.min = minTime
             axisX.max = maxTime
@@ -123,6 +165,7 @@ Item {
             Layout.fillWidth: true
             height: 1
             color: "#333333"
+            opacity: lineSeries.count > 0 ? 1 : 0
         }
 
         Label {
@@ -134,6 +177,7 @@ Item {
             Layout.fillWidth: true
         }
 
+        // Filtr godzinowy - tylko dla akutualnych danych
         RowLayout {
             Layout.fillWidth: true
             visible: !isHistory && lineSeries.count > 0
@@ -151,11 +195,13 @@ Item {
                     if (currentText === "Wszystko") {
                         pts = allPoints
                     } else {
+                        // Obliczenie daty granicznej 6h lub 12h
                         var hours = 6
                         if (currentText === "Ostatnie 12h") hours = 12
                         var now = new Date()
                         var cutoff = new Date(now.getTime() - hours * 3600000)
 
+                        // Zostaw tylko pomiary nowsze od cutoff
                         for (var i = 0; i < allPoints.length; i++) {
                             var dt = new Date(allPoints[i].date.replace(" ", "T"))
                             if (dt >= cutoff) {
@@ -164,6 +210,7 @@ Item {
                         }
                     }
 
+                    // Dodaj przefiltrowane dane na wykres
                     for (var j = 0; j < pts.length; j++) {
                         var dt2 = new Date(pts[j].date.replace(" ", "T"))
                         var val = pts[j].value
@@ -174,6 +221,7 @@ Item {
                         if (maxTime === null || dt2 > maxTime) maxTime = dt2
                     }
 
+                    // Aktualizuj osie
                     if (minTime !== null) {
                         axisX.min = minTime
                         axisX.max = maxTime
@@ -242,6 +290,7 @@ Item {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.minimumHeight: 250
+            opacity: lineSeries.count > 0 ? 1 : 0
             antialiasing: true
             backgroundColor: "#1e1e1e"
             legend.visible: false
@@ -299,6 +348,7 @@ Item {
     Connections {
         target: dataApi
 
+        // Odebranie danych z API (po wybraniu czujnika)
         function onDataLoaded(sensorName, stationName, lastValue, lastDate, stats, measurements) {
             isHistory = false
             headerLabel.text = sensorName + " — " + stationName
@@ -318,6 +368,7 @@ Item {
     Connections {
         target: history
 
+        // Odebranie danych z historii
         function onHistoryLoaded(sensorName, stationName, measurements) {
             isHistory = true
             headerLabel.text = sensorName + " — " + stationName + " (historia)"
@@ -326,12 +377,14 @@ Item {
             currentMeasurements = []
             saveStatus.text = ""
 
+            // Brak danych = wyczyść wykres
             if (measurements.length === 0) {
                 statsLabel.text = "Brak danych"
                 lineSeries.clear()
                 return
             }
 
+            // Oblicz statystyki dla historycznych danych
             var minVal = 1e9, maxVal = -1e9, sum = 0
             var minDate = "", maxDate = ""
 
@@ -342,13 +395,14 @@ Item {
                 sum += val
             }
 
+            // Wyświetl statystyki
             var n = measurements.length
             statsLabel.text = "Min: " + minVal.toFixed(1) + " (" + minDate + ")" +
                 "\nMax: " + maxVal.toFixed(1) + " (" + maxDate + ")" +
                 "\nŚrednia: " + (sum / n).toFixed(2) + " µg/m³"
 
-            allPoints = []
-            drawChart(measurements)
+            allPoints = [] // Wyczyść stare punkty
+            drawChart(measurements) // narysuj nowy wykres
         }
 
         function onDataSaved(message) {

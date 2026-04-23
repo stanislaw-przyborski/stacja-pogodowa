@@ -50,3 +50,18 @@ install(TARGETS appStacja_pogodowa
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
+
+find_package(Qt6 REQUIRED COMPONENTS Test)
+enable_testing()
+
+qt_add_executable(tests
+    tests/DataApi_tests.cpp
+    src/api/DataApi.h
+    src/api/DataApi.cpp
+)
+
+target_link_libraries(tests
+    PRIVATE Qt6::Test Qt6::Network
+)
+
+add_test(NAME tests COMMAND tests)

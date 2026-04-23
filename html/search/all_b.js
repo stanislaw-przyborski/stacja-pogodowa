@@ -1,0 +1,21 @@
+var searchData=
+[
+  ['savedata_0',['saveData',['../class_history.html#a61fbfc6d1d8ffb016e4b0543a437831e',1,'History']]],
+  ['sensoradded_1',['sensorAdded',['../class_sensors_api.html#abf5744b2630ebb73998d8d0e52eba20f',1,'SensorsApi']]],
+  ['sensorsapi_2',['SensorsApi',['../class_sensors_api.html',1,'SensorsApi'],['../class_sensors_api.html#ae45695794e1209a9bd27547f6bc01660',1,'SensorsApi::SensorsApi()']]],
+  ['sensorsapi_2ecpp_3',['SensorsApi.cpp',['../_sensors_api_8cpp.html',1,'']]],
+  ['sensorsapi_2eh_4',['SensorsApi.h',['../_sensors_api_8h.html',1,'']]],
+  ['sensorscleared_5',['sensorsCleared',['../class_sensors_api.html#a7cda8f8a3465e39547049b822842aa90',1,'SensorsApi']]],
+  ['sensorsloaded_6',['sensorsLoaded',['../class_sensors_api.html#a883e25b28db9343f8b75511ab90b5ec0',1,'SensorsApi']]],
+  ['sensorspage_7',['SensorsPage',['../class_sensors_page.html',1,'']]],
+  ['sensorspage_2eqml_8',['SensorsPage.qml',['../_sensors_page_8qml.html',1,'']]],
+  ['stationadded_9',['stationAdded',['../class_stations_api.html#a40dfa8591e51e56e5e026b918c0043d2',1,'StationsApi']]],
+  ['stationsapi_10',['StationsApi',['../class_stations_api.html',1,'StationsApi'],['../class_stations_api.html#ac1fe5e9840f5035b9ede72fd07218db4',1,'StationsApi::StationsApi()']]],
+  ['stationsapi_2ecpp_11',['StationsApi.cpp',['../_stations_api_8cpp.html',1,'']]],
+  ['stationsapi_2eh_12',['StationsApi.h',['../_stations_api_8h.html',1,'']]],
+  ['stationsloaded_13',['stationsLoaded',['../class_stations_api.html#a2eaa253be597b840d7771544c9dd9d75',1,'StationsApi']]],
+  ['stationspage_14',['StationsPage',['../class_stations_page.html',1,'']]],
+  ['stationspage_2eqml_15',['StationsPage.qml',['../_stations_page_8qml.html',1,'']]],
+  ['stats_16',['stats',['../struct_parse_result.html#a89bc20ba5d5bd447b1415eb7ce1a247c',1,'ParseResult']]],
+  ['success_17',['success',['../struct_parse_result.html#aafbd4d463ea1355923f06bac71e3374d',1,'ParseResult']]]
+];
